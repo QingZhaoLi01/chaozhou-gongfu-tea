@@ -4,6 +4,7 @@
 
 - **在线互动特展**：https://qingzhaoli01.github.io/chaozhou-gongfu-tea/
 - **A1 特展展板高清预览**：https://qingzhaoli01.github.io/chaozhou-gongfu-tea/posters.html
+- **信息可视化前期调研报告（在线阅读）**：https://qingzhaoli01.github.io/chaozhou-gongfu-tea/research-report.html
 
 ## 核心内容与交互体验
 
@@ -32,6 +33,10 @@ npm run dev      # 启动本地开发服务器
 npm run build    # 构建 index.html 与 posters.html 至 dist/
 npm run preview  # 本地预览生产构建
 ```
+
+## 参考资料与前期调研
+
+- `docs/潮州工夫茶_信息可视化调研报告.html`：《潮州工夫茶：一套可以被参数化的技艺｜信息可视化前期调研》（历史脉络、三套冲泡口径、24 类器具与四宝体系、茶叶参数、礼仪结构与 16 项可视化数据方向），可点击 [在线浏览](https://qingzhaoli01.github.io/chaozhou-gongfu-tea/research-report.html)。
 
 ## 数据与文献依据
 
