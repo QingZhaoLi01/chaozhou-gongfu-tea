@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="980" viewBox="0 0 1520 980">
+  <style>
+    text { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .f-serif { font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif; }
+    .f-latin { font-family: "Cormorant Garamond", Georgia, serif; }
+    .t-num { font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <radialGradient id="bg-glow" cx="76%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#9BB394" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#080605" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="draft-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(216,168,91,0.045)" stroke-width="0.8"/>
+    </pattern>
+  
+      <linearGradient id="skg-0" gradientUnits="userSpaceOnUse" x1="72.0" y1="204.0" x2="520.0" y2="204.0">
+        <stop offset="0%" stop-color="#D8A85B"/>
+        <stop offset="100%" stop-color="#6F8B6C"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-1" gradientUnits="userSpaceOnUse" x1="72.0" y1="240.8" x2="520.0" y2="352.8">
+        <stop offset="0%" stop-color="#D8A85B"/>
+        <stop offset="100%" stop-color="#C87D42"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-2" gradientUnits="userSpaceOnUse" x1="72.0" y1="314.4" x2="520.0" y2="602.8">
+        <stop offset="0%" stop-color="#D8A85B"/>
+        <stop offset="100%" stop-color="#B8442A"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-3" gradientUnits="userSpaceOnUse" x1="72.0" y1="362.0" x2="520.0" y2="240.8">
+        <stop offset="0%" stop-color="#B87D4B"/>
+        <stop offset="100%" stop-color="#6F8B6C"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-4" gradientUnits="userSpaceOnUse" x1="72.0" y1="426.4" x2="520.0" y2="426.4">
+        <stop offset="0%" stop-color="#B87D4B"/>
+        <stop offset="100%" stop-color="#C87D42"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-5" gradientUnits="userSpaceOnUse" x1="72.0" y1="536.8" x2="520.0" y2="630.4">
+        <stop offset="0%" stop-color="#B87D4B"/>
+        <stop offset="100%" stop-color="#B8442A"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-6" gradientUnits="userSpaceOnUse" x1="72.0" y1="602.8" x2="520.0" y2="305.2">
+        <stop offset="0%" stop-color="#7D6A52"/>
+        <stop offset="100%" stop-color="#6F8B6C"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-7" gradientUnits="userSpaceOnUse" x1="72.0" y1="630.4" x2="520.0" y2="536.8">
+        <stop offset="0%" stop-color="#7D6A52"/>
+        <stop offset="100%" stop-color="#C87D42"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-8" gradientUnits="userSpaceOnUse" x1="72.0" y1="676.4" x2="520.0" y2="676.4">
+        <stop offset="0%" stop-color="#7D6A52"/>
+        <stop offset="100%" stop-color="#B8442A"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-9" gradientUnits="userSpaceOnUse" x1="536.0" y1="204.0" x2="984.0" y2="204.0">
+        <stop offset="0%" stop-color="#6F8B6C"/>
+        <stop offset="100%" stop-color="#E2B86B"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-10" gradientUnits="userSpaceOnUse" x1="536.0" y1="231.6" x2="984.0" y2="445.6">
+        <stop offset="0%" stop-color="#6F8B6C"/>
+        <stop offset="100%" stop-color="#8DA684"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-11" gradientUnits="userSpaceOnUse" x1="536.0" y1="305.2" x2="984.0" y2="653.6">
+        <stop offset="0%" stop-color="#6F8B6C"/>
+        <stop offset="100%" stop-color="#C49A6C"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-12" gradientUnits="userSpaceOnUse" x1="536.0" y1="352.8" x2="984.0" y2="229.2">
+        <stop offset="0%" stop-color="#C87D42"/>
+        <stop offset="100%" stop-color="#E2B86B"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-13" gradientUnits="userSpaceOnUse" x1="536.0" y1="408.0" x2="984.0" y2="299.6">
+        <stop offset="0%" stop-color="#C87D42"/>
+        <stop offset="100%" stop-color="#D16D3A"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-14" gradientUnits="userSpaceOnUse" x1="536.0" y1="490.8" x2="984.0" y2="512.8">
+        <stop offset="0%" stop-color="#C87D42"/>
+        <stop offset="100%" stop-color="#8DA684"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-15" gradientUnits="userSpaceOnUse" x1="536.0" y1="518.4" x2="984.0" y2="558.0">
+        <stop offset="0%" stop-color="#C87D42"/>
+        <stop offset="100%" stop-color="#A84E36"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-16" gradientUnits="userSpaceOnUse" x1="536.0" y1="555.2" x2="984.0" y2="678.8">
+        <stop offset="0%" stop-color="#C87D42"/>
+        <stop offset="100%" stop-color="#C49A6C"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-17" gradientUnits="userSpaceOnUse" x1="536.0" y1="602.8" x2="984.0" y2="375.2">
+        <stop offset="0%" stop-color="#B8442A"/>
+        <stop offset="100%" stop-color="#D16D3A"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-18" gradientUnits="userSpaceOnUse" x1="536.0" y1="658.0" x2="984.0" y2="591.6">
+        <stop offset="0%" stop-color="#B8442A"/>
+        <stop offset="100%" stop-color="#A84E36"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-19" gradientUnits="userSpaceOnUse" x1="1000.0" y1="204.0" x2="1448.0" y2="204.0">
+        <stop offset="0%" stop-color="#E2B86B"/>
+        <stop offset="100%" stop-color="#E5BA6E"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-20" gradientUnits="userSpaceOnUse" x1="1000.0" y1="262.8" x2="1448.0" y2="566.0">
+        <stop offset="0%" stop-color="#E2B86B"/>
+        <stop offset="100%" stop-color="#9BB394"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-21" gradientUnits="userSpaceOnUse" x1="1000.0" y1="299.6" x2="1448.0" y2="380.4">
+        <stop offset="0%" stop-color="#D16D3A"/>
+        <stop offset="100%" stop-color="#CF5636"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-22" gradientUnits="userSpaceOnUse" x1="1000.0" y1="400.4" x2="1448.0" y2="268.4">
+        <stop offset="0%" stop-color="#D16D3A"/>
+        <stop offset="100%" stop-color="#E5BA6E"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-23" gradientUnits="userSpaceOnUse" x1="1000.0" y1="445.6" x2="1448.0" y2="584.4">
+        <stop offset="0%" stop-color="#8DA684"/>
+        <stop offset="100%" stop-color="#9BB394"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-24" gradientUnits="userSpaceOnUse" x1="1000.0" y1="521.2" x2="1448.0" y2="296.0">
+        <stop offset="0%" stop-color="#8DA684"/>
+        <stop offset="100%" stop-color="#E5BA6E"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-25" gradientUnits="userSpaceOnUse" x1="1000.0" y1="558.0" x2="1448.0" y2="314.4">
+        <stop offset="0%" stop-color="#A84E36"/>
+        <stop offset="100%" stop-color="#E5BA6E"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-26" gradientUnits="userSpaceOnUse" x1="1000.0" y1="600.0" x2="1448.0" y2="490.8">
+        <stop offset="0%" stop-color="#A84E36"/>
+        <stop offset="100%" stop-color="#CF5636"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-27" gradientUnits="userSpaceOnUse" x1="1000.0" y1="653.6" x2="1448.0" y2="667.2">
+        <stop offset="0%" stop-color="#C49A6C"/>
+        <stop offset="100%" stop-color="#9BB394"/>
+      </linearGradient>
+    
+      <linearGradient id="skg-28" gradientUnits="userSpaceOnUse" x1="1000.0" y1="687.2" x2="1448.0" y2="527.6">
+        <stop offset="0%" stop-color="#C49A6C"/>
+        <stop offset="100%" stop-color="#CF5636"/>
+      </linearGradient>
+    </defs>
+
+  <!-- Obsidian Lacquer Ground + Subtle Museum Grid -->
+  <rect width="1520" height="980" fill="#080605"/>
+  <rect width="1520" height="980" fill="url(#draft-grid)"/>
+  <rect width="1520" height="980" fill="url(#bg-glow)"/>
+  <rect x="20" y="20" width="1480" height="940" fill="none" stroke="rgba(216,168,91,0.22)" stroke-width="1"/>
+
+  <!-- Top Editorial Header -->
+  <text x="56" y="60" fill="#D8A85B" font-size="11.5" letter-spacing="3">图 03 / 03 · 潮州凤凰单丛风味演化桑基图（专项解析）</text>
+  <text x="56" y="106" fill="#F2ECE2" font-size="36" font-weight="700" letter-spacing="4" class="f-serif">风味演化桑基图 · 清幽兰韵 · 鲜爽细腻</text>
+  <text x="56" y="131" fill="#9A8F80" font-size="14" font-style="italic" class="f-latin">Ethereal Orchid Fragrance & Crisp Delicacy  —  Terroir → Six-Craft Roast → Aroma Lineage → Cup Resonance</text>
+
+  <!-- Top-Right Share Callout Pill -->
+  <rect x="1146" y="46" width="318" height="82" rx="4" fill="rgba(18,14,11,0.86)" stroke="#9BB394" stroke-opacity="0.55" stroke-width="1.2"/>
+  <rect x="1146" y="46" width="4" height="82" rx="2" fill="#9BB394"/>
+  <text x="1168" y="79" fill="#9BB394" font-size="14.5" font-weight="700" class="f-serif">清幽兰韵 · 鲜爽细腻（谱系占比 30%）</text>
+  <text x="1168" y="102" fill="#DFD6C7" font-size="11.5">若琛瓯三嗅杯底 · 零足火轻中焙高香脉络</text>
+  <text x="1168" y="119" fill="#8F8475" font-size="10">已高亮该汤感归宿的全部上游风土、火功与香型流向</text>
+
+  <!-- Sankey Stage Frame -->
+  <rect x="40" y="144" width="1440" height="584" rx="4" fill="rgba(12,9,7,0.72)" stroke="rgba(216,168,91,0.16)" stroke-width="1"/>
+  
+      <text x="56.0" y="168" text-anchor="start" fill="#F2ECE2" font-size="15.5" class="f-serif" font-weight="600">海拔风土带</text>
+      <text x="56.0" y="186" text-anchor="start" fill="#8F8475" font-size="11" class="f-latin">Terroir & Elevation</text>
+    
+      <text x="528.0" y="168" text-anchor="middle" fill="#F2ECE2" font-size="15.5" class="f-serif" font-weight="600">传统六艺与火功</text>
+      <text x="528.0" y="186" text-anchor="middle" fill="#8F8475" font-size="11" class="f-latin">Craft & Charcoal Roast</text>
+    
+      <text x="992.0" y="168" text-anchor="middle" fill="#F2ECE2" font-size="15.5" class="f-serif" font-weight="600">单丛核心香型</text>
+      <text x="992.0" y="186" text-anchor="middle" fill="#8F8475" font-size="11" class="f-latin">Dancong Aroma Lineages</text>
+    
+      <text x="1464.0" y="168" text-anchor="end" fill="#F2ECE2" font-size="15.5" class="f-serif" font-weight="600">汤感与山韵归宿</text>
+      <text x="1464.0" y="186" text-anchor="end" fill="#8F8475" font-size="11" class="f-latin">Liquor & Shan-Yun</text>
+    
+  <g><path d="M 72.0 314.4 C 296.0 314.4, 296.0 602.8, 520.0 602.8 L 520.0 630.4 C 296.0 630.4, 296.0 342.0, 72.0 342.0 Z" fill="url(#skg-2)" fill-opacity="0.085"/><path d="M 72.0 536.8 C 296.0 536.8, 296.0 630.4, 520.0 630.4 L 520.0 676.4 C 296.0 676.4, 296.0 582.8, 72.0 582.8 Z" fill="url(#skg-5)" fill-opacity="0.085"/><path d="M 72.0 676.4 C 296.0 676.4, 296.0 676.4, 520.0 676.4 L 520.0 704.0 C 296.0 704.0, 296.0 704.0, 72.0 704.0 Z" fill="url(#skg-8)" fill-opacity="0.085"/><path d="M 536.0 408.0 C 760.0 408.0, 760.0 299.6, 984.0 299.6 L 984.0 375.2 C 760.0 375.2, 760.0 490.8, 536.0 490.8 Z" fill="url(#skg-13)" fill-opacity="0.085"/><path d="M 536.0 518.4 C 760.0 518.4, 760.0 558.0, 984.0 558.0 L 984.0 591.6 C 760.0 591.6, 760.0 555.2, 536.0 555.2 Z" fill="url(#skg-15)" fill-opacity="0.085"/><path d="M 536.0 602.8 C 760.0 602.8, 760.0 375.2, 984.0 375.2 L 984.0 425.6 C 760.0 425.6, 760.0 658.0, 536.0 658.0 Z" fill="url(#skg-17)" fill-opacity="0.085"/><path d="M 536.0 658.0 C 760.0 658.0, 760.0 591.6, 984.0 591.6 L 984.0 633.6 C 760.0 633.6, 760.0 704.0, 536.0 704.0 Z" fill="url(#skg-18)" fill-opacity="0.085"/><path d="M 1000.0 204.0 C 1224.0 204.0, 1224.0 204.0, 1448.0 204.0 L 1448.0 268.4 C 1224.0 268.4, 1224.0 262.8, 1000.0 262.8 Z" fill="url(#skg-19)" fill-opacity="0.085"/><path d="M 1000.0 299.6 C 1224.0 299.6, 1224.0 380.4, 1448.0 380.4 L 1448.0 490.8 C 1224.0 490.8, 1224.0 400.4, 1000.0 400.4 Z" fill="url(#skg-21)" fill-opacity="0.085"/><path d="M 1000.0 400.4 C 1224.0 400.4, 1224.0 268.4, 1448.0 268.4 L 1448.0 296.0 C 1224.0 296.0, 1224.0 425.6, 1000.0 425.6 Z" fill="url(#skg-22)" fill-opacity="0.085"/><path d="M 1000.0 521.2 C 1224.0 521.2, 1224.0 296.0, 1448.0 296.0 L 1448.0 314.4 C 1224.0 314.4, 1224.0 538.0, 1000.0 538.0 Z" fill="url(#skg-24)" fill-opacity="0.085"/><path d="M 1000.0 558.0 C 1224.0 558.0, 1224.0 314.4, 1448.0 314.4 L 1448.0 360.4 C 1224.0 360.4, 1224.0 600.0, 1000.0 600.0 Z" fill="url(#skg-25)" fill-opacity="0.085"/><path d="M 1000.0 600.0 C 1224.0 600.0, 1224.0 490.8, 1448.0 490.8 L 1448.0 527.6 C 1224.0 527.6, 1224.0 633.6, 1000.0 633.6 Z" fill="url(#skg-26)" fill-opacity="0.085"/><path d="M 1000.0 687.2 C 1224.0 687.2, 1224.0 527.6, 1448.0 527.6 L 1448.0 546.0 C 1224.0 546.0, 1224.0 704.0, 1000.0 704.0 Z" fill="url(#skg-28)" fill-opacity="0.085"/></g>
+  <g><path d="M 72.0 204.0 C 296.0 204.0, 296.0 204.0, 520.0 204.0 L 520.0 240.8 C 296.0 240.8, 296.0 240.8, 72.0 240.8 Z" fill="url(#skg-0)" fill-opacity="0.86" stroke="#6F8B6C" stroke-opacity="0.22" stroke-width="0.6"/><path d="M 72.0 240.8 C 296.0 240.8, 296.0 352.8, 520.0 352.8 L 520.0 426.4 C 296.0 426.4, 296.0 314.4, 72.0 314.4 Z" fill="url(#skg-1)" fill-opacity="0.86" stroke="#C87D42" stroke-opacity="0.22" stroke-width="0.6"/><path d="M 72.0 362.0 C 296.0 362.0, 296.0 240.8, 520.0 240.8 L 520.0 305.2 C 296.0 305.2, 296.0 426.4, 72.0 426.4 Z" fill="url(#skg-3)" fill-opacity="0.86" stroke="#6F8B6C" stroke-opacity="0.22" stroke-width="0.6"/><path d="M 72.0 426.4 C 296.0 426.4, 296.0 426.4, 520.0 426.4 L 520.0 536.8 C 296.0 536.8, 296.0 536.8, 72.0 536.8 Z" fill="url(#skg-4)" fill-opacity="0.86" stroke="#C87D42" stroke-opacity="0.22" stroke-width="0.6"/><path d="M 72.0 602.8 C 296.0 602.8, 296.0 305.2, 520.0 305.2 L 520.0 332.8 C 296.0 332.8, 296.0 630.4, 72.0 630.4 Z" fill="url(#skg-6)" fill-opacity="0.86" stroke="#6F8B6C" stroke-opacity="0.22" stroke-width="0.6"/><path d="M 72.0 630.4 C 296.0 630.4, 296.0 536.8, 520.0 536.8 L 520.0 582.8 C 296.0 582.8, 296.0 676.4, 72.0 676.4 Z" fill="url(#skg-7)" fill-opacity="0.86" stroke="#C87D42" stroke-opacity="0.22" stroke-width="0.6"/><path d="M 536.0 204.0 C 760.0 204.0, 760.0 204.0, 984.0 204.0 L 984.0 229.2 C 760.0 229.2, 760.0 231.6, 536.0 231.6 Z" fill="url(#skg-9)" fill-opacity="0.86" stroke="#E2B86B" stroke-opacity="0.22" stroke-width="0.6"/><path d="M 536.0 231.6 C 760.0 231.6, 760.0 445.6, 984.0 445.6 L 984.0 512.8 C 760.0 512.8, 760.0 305.2, 536.0 305.2 Z" fill="url(#skg-10)" fill-opacity="0.86" stroke="#8DA684" stroke-opacity="0.22" stroke-width="0.6"/><path d="M 536.0 305.2 C 760.0 305.2, 760.0 653.6, 984.0 653.6 L 984.0 678.8 C 760.0 678.8, 760.0 332.8, 536.0 332.8 Z" fill="url(#skg-11)" fill-opacity="0.86" stroke="#C49A6C" stroke-opacity="0.22" stroke-width="0.6"/><path d="M 536.0 352.8 C 760.0 352.8, 760.0 229.2, 984.0 229.2 L 984.0 279.6 C 760.0 279.6, 760.0 408.0, 536.0 408.0 Z" fill="url(#skg-12)" fill-opacity="0.86" stroke="#E2B86B" stroke-opacity="0.22" stroke-width="0.6"/><path d="M 536.0 490.8 C 760.0 490.8, 760.0 512.8, 984.0 512.8 L 984.0 538.0 C 760.0 538.0, 760.0 518.4, 536.0 518.4 Z" fill="url(#skg-14)" fill-opacity="0.86" stroke="#8DA684" stroke-opacity="0.22" stroke-width="0.6"/><path d="M 536.0 555.2 C 760.0 555.2, 760.0 678.8, 984.0 678.8 L 984.0 704.0 C 760.0 704.0, 760.0 582.8, 536.0 582.8 Z" fill="url(#skg-16)" fill-opacity="0.86" stroke="#C49A6C" stroke-opacity="0.22" stroke-width="0.6"/><path d="M 1000.0 262.8 C 1224.0 262.8, 1224.0 566.0, 1448.0 566.0 L 1448.0 584.4 C 1224.0 584.4, 1224.0 279.6, 1000.0 279.6 Z" fill="url(#skg-20)" fill-opacity="0.86" stroke="#9BB394" stroke-opacity="0.22" stroke-width="0.6"/><path d="M 1000.0 445.6 C 1224.0 445.6, 1224.0 584.4, 1448.0 584.4 L 1448.0 667.2 C 1224.0 667.2, 1224.0 521.2, 1000.0 521.2 Z" fill="url(#skg-23)" fill-opacity="0.86" stroke="#9BB394" stroke-opacity="0.22" stroke-width="0.6"/><path d="M 1000.0 653.6 C 1224.0 653.6, 1224.0 667.2, 1448.0 667.2 L 1448.0 704.0 C 1224.0 704.0, 1224.0 687.2, 1000.0 687.2 Z" fill="url(#skg-27)" fill-opacity="0.86" stroke="#9BB394" stroke-opacity="0.22" stroke-width="0.6"/></g>
+  <g>
+      <g opacity="1">
+        <rect x="56.0" y="204.0" width="16" height="138.0" rx="2.5" fill="#D8A85B" stroke="rgba(242,236,226,0.35)" stroke-width="0.8"/>
+        <text x="86.0" y="271.0" text-anchor="start" fill="#F2ECE2" font-size="13.5" font-weight="600" class="f-serif">高山古茶区 · 30%</text>
+        <text x="86.0" y="287.0" text-anchor="start" fill="#CFC5B6" font-size="10.8">1000–1500m · 乌岽/天池</text>
+      </g>
+    
+      <g opacity="1">
+        <rect x="56.0" y="362.0" width="16" height="220.8" rx="2.5" fill="#B87D4B" stroke="rgba(242,236,226,0.35)" stroke-width="0.8"/>
+        <text x="86.0" y="470.4" text-anchor="start" fill="#F2ECE2" font-size="13.5" font-weight="600" class="f-serif">中山核心区 · 48%</text>
+        <text x="86.0" y="486.4" text-anchor="start" fill="#CFC5B6" font-size="10.8">500–1000m · 凤凰中区</text>
+      </g>
+    
+      <g opacity="1">
+        <rect x="56.0" y="602.8" width="16" height="101.2" rx="2.5" fill="#7D6A52" stroke="rgba(242,236,226,0.35)" stroke-width="0.8"/>
+        <text x="86.0" y="651.4" text-anchor="start" fill="#F2ECE2" font-size="13.5" font-weight="600" class="f-serif">低山山麓区 · 22%</text>
+        <text x="86.0" y="667.4" text-anchor="start" fill="#CFC5B6" font-size="10.8"><500m · 丘陵茶园</text>
+      </g>
+    
+      <g opacity="1">
+        <rect x="520.0" y="204.0" width="16" height="128.8" rx="2.5" fill="#6F8B6C" stroke="rgba(242,236,226,0.35)" stroke-width="0.8"/>
+        <text x="550.0" y="266.4" text-anchor="start" fill="#F2ECE2" font-size="13.5" font-weight="600" class="f-serif">轻做青 · 轻文火 · 28%</text>
+        <text x="550.0" y="282.4" text-anchor="start" fill="#CFC5B6" font-size="10.8">显扬清高花香</text>
+      </g>
+    
+      <g opacity="1">
+        <rect x="520.0" y="352.8" width="16" height="230.0" rx="2.5" fill="#C87D42" stroke="rgba(242,236,226,0.35)" stroke-width="0.8"/>
+        <text x="550.0" y="465.8" text-anchor="start" fill="#F2ECE2" font-size="13.5" font-weight="600" class="f-serif">深摇青 · 中火炭焙 · 50%</text>
+        <text x="550.0" y="481.8" text-anchor="start" fill="#CFC5B6" font-size="10.8">绿叶红镶边 · 韵香兼备</text>
+      </g>
+    
+      <g opacity="0.24">
+        <rect x="520.0" y="602.8" width="16" height="101.2" rx="2.5" fill="#B8442A" />
+        <text x="550.0" y="651.4" text-anchor="start" fill="#F2ECE2" font-size="13.5" font-weight="600" class="f-serif">足发酵 · 足火慢炖 · 22%</text>
+        <text x="550.0" y="667.4" text-anchor="start" fill="#8A7F70" font-size="10.8">多次炭焙 · 醇厚耐藏</text>
+      </g>
+    
+      <g opacity="1">
+        <rect x="984.0" y="204.0" width="16" height="75.6" rx="2.5" fill="#E2B86B" stroke="rgba(242,236,226,0.35)" stroke-width="0.8"/>
+        <text x="970.0" y="239.8" text-anchor="end" fill="#F2ECE2" font-size="13.5" font-weight="600" class="f-serif">黄枝香 · 宋种 · 18%</text>
+        <text x="970.0" y="255.8" text-anchor="end" fill="#CFC5B6" font-size="10.8">栀子幽香 · 古树丛韵</text>
+      </g>
+    
+      <g opacity="0.24">
+        <rect x="984.0" y="299.6" width="16" height="126.0" rx="2.5" fill="#D16D3A" />
+        <text x="970.0" y="360.6" text-anchor="end" fill="#F2ECE2" font-size="13.5" font-weight="600" class="f-serif">蜜兰香 · 30%</text>
+        <text x="970.0" y="376.6" text-anchor="end" fill="#8A7F70" font-size="10.8">蜜桃甜香 · 普及最广</text>
+      </g>
+    
+      <g opacity="1">
+        <rect x="984.0" y="445.6" width="16" height="92.4" rx="2.5" fill="#8DA684" stroke="rgba(242,236,226,0.35)" stroke-width="0.8"/>
+        <text x="970.0" y="489.8" text-anchor="end" fill="#F2ECE2" font-size="13.5" font-weight="600" class="f-serif">芝兰 / 玉兰 / 茉莉 · 22%</text>
+        <text x="970.0" y="505.8" text-anchor="end" fill="#CFC5B6" font-size="10.8">清高兰花与白花系</text>
+      </g>
+    
+      <g opacity="0.24">
+        <rect x="984.0" y="558.0" width="16" height="75.6" rx="2.5" fill="#A84E36" />
+        <text x="970.0" y="593.8" text-anchor="end" fill="#F2ECE2" font-size="13.5" font-weight="600" class="f-serif">杏仁 / 肉桂 / 姜花 · 18%</text>
+        <text x="970.0" y="609.8" text-anchor="end" fill="#8A7F70" font-size="10.8">辛凉木质与果仁系</text>
+      </g>
+    
+      <g opacity="1">
+        <rect x="984.0" y="653.6" width="16" height="50.4" rx="2.5" fill="#C49A6C" stroke="rgba(242,236,226,0.35)" stroke-width="0.8"/>
+        <text x="970.0" y="676.8" text-anchor="end" fill="#F2ECE2" font-size="13.5" font-weight="600" class="f-serif">桂花 / 夜来香 · 12%</text>
+        <text x="970.0" y="692.8" text-anchor="end" fill="#CFC5B6" font-size="10.8">馥郁高扬挂杯系</text>
+      </g>
+    
+      <g opacity="0.24">
+        <rect x="1448.0" y="204.0" width="16" height="156.4" rx="2.5" fill="#E5BA6E" />
+        <text x="1434.0" y="280.2" text-anchor="end" fill="#F2ECE2" font-size="13.5" font-weight="600" class="f-serif">深邃山韵 · 挂杯持久 · 34%</text>
+        <text x="1434.0" y="296.2" text-anchor="end" fill="#8A7F70" font-size="10.8">耐泡 12–20+ 泡</text>
+      </g>
+    
+      <g opacity="0.24">
+        <rect x="1448.0" y="380.4" width="16" height="165.6" rx="2.5" fill="#CF5636" />
+        <text x="1434.0" y="461.2" text-anchor="end" fill="#F2ECE2" font-size="13.5" font-weight="600" class="f-serif">甘醇蜜韵 · 生津回甘 · 36%</text>
+        <text x="1434.0" y="477.2" text-anchor="end" fill="#8A7F70" font-size="10.8">朱泥壶扬香柔涩</text>
+      </g>
+    
+      <g opacity="1">
+        <rect x="1448.0" y="566.0" width="16" height="138.0" rx="2.5" fill="#9BB394" stroke="#F2ECE2" stroke-width="1.5"/>
+        <text x="1434.0" y="633.0" text-anchor="end" fill="#F0C97A" font-size="15" font-weight="700" class="f-serif">清幽兰韵 · 鲜爽细腻 · 30%</text>
+        <text x="1434.0" y="649.0" text-anchor="end" fill="#CFC5B6" font-size="10.8">若琛瓯三嗅杯底</text>
+      </g>
+    </g>
+  <g>
+          <g>
+            <rect x="1173.1" y="395.0" width="48" height="20" rx="10" fill="rgba(8,6,5,0.88)" stroke="#9BB394" stroke-width="0.9"/>
+            <text x="1197.1" y="409.0" text-anchor="middle" fill="#F2ECE2" font-size="11.5" font-weight="600" class="t-num">4%</text>
+          </g>
+        
+          <g>
+            <rect x="1173.1" y="536.1" width="48" height="20" rx="10" fill="rgba(8,6,5,0.88)" stroke="#9BB394" stroke-width="0.9"/>
+            <text x="1197.1" y="550.1" text-anchor="middle" fill="#F2ECE2" font-size="11.5" font-weight="600" class="t-num">18%</text>
+          </g>
+        
+          <g>
+            <rect x="1173.1" y="667.1" width="48" height="20" rx="10" fill="rgba(8,6,5,0.88)" stroke="#9BB394" stroke-width="0.9"/>
+            <text x="1197.1" y="681.1" text-anchor="middle" fill="#F2ECE2" font-size="11.5" font-weight="600" class="t-num">8%</text>
+          </g>
+        </g>
+
+  <!-- Bottom Structured Annotation Panel (图注与专业解读) -->
+  <rect x="40" y="748" width="1440" height="148" rx="4" fill="rgba(16,12,9,0.82)" stroke="rgba(216,168,91,0.22)" stroke-width="1"/>
+  <line x1="518" y1="766" x2="518" y2="878" stroke="rgba(216,168,91,0.16)" stroke-width="1"/>
+  <line x1="998" y1="766" x2="998" y2="878" stroke="rgba(216,168,91,0.16)" stroke-width="1"/>
+  
+    <g>
+      <text x="64" y="782" fill="#9BB394" font-size="13" font-weight="600" class="f-serif" letter-spacing="0.5">① 香型贡献权重拆解（总计 30%）</text>
+      <text x="64" y="808" fill="#CFC5B6" font-size="11.6">· 芝兰 / 玉兰 / 茉莉：18%（占本脉络 60.0%，清高兰花与白花主系）</text><text x="64" y="831" fill="#CFC5B6" font-size="11.6">· 桂花 / 夜来香：8%（占 26.7%，高锐穿透挂杯花香）</text><text x="64" y="854" fill="#CFC5B6" font-size="11.6">· 黄枝香 · 宋种：4%（占 13.3%，轻文火栀子鲜灵白花香）</text>
+    </g>
+  
+  
+    <g>
+      <text x="542" y="782" fill="#9BB394" font-size="13" font-weight="600" class="f-serif" letter-spacing="0.5">② 风土与六艺火功耦合机制</text>
+      <text x="542" y="808" fill="#CFC5B6" font-size="11.6">· 工艺关键特征：完全不含足发酵·足火慢炖（0%），避免高温掩盖高扬花香</text><text x="542" y="831" fill="#CFC5B6" font-size="11.6">· 由轻做青·轻文火（28%）与深摇青·中火炭焙（50%）精准锁定芳樟醇与吲哚</text><text x="542" y="854" fill="#CFC5B6" font-size="11.6">· 凤凰山阴坡云雾漫射光显著提升游离氨基酸，赋予汤体清冽甘活度</text>
+    </g>
+  
+  
+    <g>
+      <text x="1022" y="782" fill="#9BB394" font-size="13" font-weight="600" class="f-serif" letter-spacing="0.5">③ 工夫冲泡与代表名枞注释</text>
+      <text x="1022" y="808" fill="#CFC5B6" font-size="11.6">· 适配器皿：薄胎白瓷若琛瓯（25–35cc）“品”字三杯，配朱泥壶或薄胎盖碗</text><text x="1022" y="831" fill="#CFC5B6" font-size="11.6">· 冲泡节律：96–100°C 快出不闷，趁温、半凉、全凉三嗅杯底赏幽兰余芳</text><text x="1022" y="854" fill="#CFC5B6" font-size="11.6">· 代表名枞：大乌叶芝兰香、白玉兰香、茉莉香、夜来香</text>
+    </g>
+  
+
+  <!-- Bottom Colophon -->
+  <text x="56" y="932" fill="#8F8475" font-size="10.8">图注说明：各栏节点百分比之和均为 100%，流向带宽度与权重成正比；高亮流带标注各核心香型对目标汤感归宿的直接贡献百分比。</text>
+  <text x="1464" y="932" text-anchor="end" fill="#7E7467" font-size="10.5">资料依据：DB44/T 820 · DB4451/T 1 · 潮州凤凰单丛十大香型谱系分析</text>
+</svg>

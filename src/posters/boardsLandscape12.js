@@ -19,7 +19,8 @@ import {
   addCurvedText,
   addTickRing,
   addOrbitalGlow,
-  addSealStamp
+  addSealStamp,
+  addEmbeddedSankey
 } from './svgKit.js';
 
 function parseAltMid(altStr) {
@@ -161,30 +162,17 @@ export function buildBoard1() {
     }
   });
 
-  // 3. UPPER INNER CRESCENT (Fills the empty top sky between Center Orb & Outer Ellipse!):
-  //    Curved Flavor-Evolution Lineage Arc (风土 30/48/22% -> 火功 28/50/22% -> 山韵 34/36/30%)
-  const lineageBands = [
-    { x: cx - 220, y: 274, k: '海拔风土源', items: ['高山古茶 30%', '中山核心 48%', '低山山麓 22%'], col: '#D8A85B' },
-    { x: cx, y: 254, k: '六艺炭焙火功', items: ['轻做青·轻文火 28%', '深摇青·中火焙 50%', '足发酵·足火炖 22%'], col: '#D15336' },
-    { x: cx + 220, y: 274, k: '杯中山韵归宿', items: ['深邃山韵 34%', '甘醇蜜韵 36%', '清幽兰韵 30%'], col: '#8FA987' }
-  ];
-  // Curved Sankey flow ribbons connecting the 3 crescent stations!
-  const flowRibs = [
-    [cx - 150, 276, cx - 78, 256, '#D8A85B', 5],
-    [cx - 150, 292, cx - 78, 272, '#D15336', 8],
-    [cx - 150, 308, cx - 78, 288, '#8FA987', 4],
-    [cx + 78, 256, cx + 150, 276, '#F0C97A', 6],
-    [cx + 78, 272, cx + 150, 292, '#D15336', 7],
-    [cx + 78, 288, cx + 150, 308, '#8FA987', 5]
-  ];
-  flowRibs.forEach(([x1, y1, x2, y2, col, sw]) => {
-    svg.appendChild(el('path', { d: `M ${x1} ${y1} C ${(x1 + x2) / 2} ${y1}, ${(x1 + x2) / 2} ${y2}, ${x2} ${y2}`, fill: 'none', stroke: col, 'stroke-width': sw, opacity: 0.36 }));
-  });
-  lineageBands.forEach((lb) => {
-    svg.appendChild(el('text', { x: lb.x, y: lb.y - 12, 'text-anchor': 'middle', fill: lb.col, 'font-size': 10.5, class: 'f-serif', 'letter-spacing': '2' }, lb.k));
-    lb.items.forEach((txt, ti) => {
-      svg.appendChild(el('text', { x: lb.x, y: lb.y + 6 + ti * 15, 'text-anchor': 'middle', fill: '#DFD6C7', 'font-size': 9.8, class: 't-num' }, txt));
-    });
+  // 3. UPPER INNER CRESCENT: EMBEDDED SANKEY 01 — 《深邃山韵 · 挂杯持久 (34%)》
+  addEmbeddedSankey(svg, defs, SANKEY_DATA, {
+    idPrefix: 'b1-sk1',
+    x: cx - 236,
+    y: 238,
+    w: 472,
+    h: 146,
+    highlightTargetId: 'taste_shanyun',
+    title: '桑基图 01 · 深邃山韵 · 挂杯持久（34%）',
+    subtitle: '黄枝香·宋种 14% · 杏仁/肉桂/姜花 10% · 耐泡 20+ 泡',
+    accent: '#E5BA6E'
   });
 
   // 4. LOWER INNER CRESCENT (Fills the empty lower ocean between Center Orb & Bottom Ellipse!):
@@ -628,15 +616,21 @@ export function buildBoard2() {
   svg.appendChild(el('text', { x: 42, y: 138, fill: '#9A8F80', 'font-size': 14, 'font-style': 'italic', class: 'f-latin' }, '36-Hour Six-Craft Oxidation Arc, Four Treasures Satellites & 10-Steep Polar Thermodynamics'));
   addSealStamp(svg, 498, 68, '非遗', '四宝', 40);
 
-  // Bottom-Left Micro-Porous Zhuni Thermal Annotation (balances lower-left open corner)
-  svg.appendChild(el('text', { x: 42, y: 1054, fill: '#F0C97A', 'font-size': 12.5, class: 'f-serif', 'letter-spacing': '2' }, '朱泥热学与六艺协同机理'));
-  svg.appendChild(el('text', { x: 42, y: 1076, fill: '#A99E8F', 'font-size': 9.6 }, '· 1080–1140°C 高温烧成致密微气孔，导热慢且蓄热强'));
-  svg.appendChild(el('text', { x: 42, y: 1094, fill: '#A99E8F', 'font-size': 9.6 }, '· 90秒持温 89.8°C（领先白瓷 +7.7°C），逼发单丛高香'));
-  svg.appendChild(el('text', { x: 42, y: 1112, fill: '#A99E8F', 'font-size': 9.6 }, '· 晒晾摇杀揉焙 36h 阶梯走水（72%→4.8%）定格绿叶红镶边'));
-  svg.appendChild(el('text', { x: 42, y: 1130, fill: '#A99E8F', 'font-size': 9.6 }, '· 玉书煨三沸活水 + 榄炭文火 + 若琛瓯品字三杯均一巡城'));
+  // Bottom-Left Embedded Sankey 02 — 《甘醇蜜韵 · 生津回甘 (36%)》 cleanly outside sweeping Six-Craft arc!
+  addEmbeddedSankey(svg, defs, SANKEY_DATA, {
+    idPrefix: 'b2-sk2',
+    x: 34,
+    y: 998,
+    w: 420,
+    h: 174,
+    highlightTargetId: 'taste_honey',
+    title: '桑基图 02 · 甘醇蜜韵 · 生津回甘（36%）',
+    subtitle: '蜜兰香 24% · 中足炭焙 + 朱泥壶扬香',
+    accent: '#CF5636'
+  });
 
   // Bottom Legend & Provenance
-  svg.appendChild(el('text', { x: 42, y: 1192, fill: '#8FA987', 'font-size': 10.2 }, '穿边三带：外绿 = 含水率 (72%→4.8%)  ·  中暖 = 氧化度 (6%→30%)  ·  内红 = 工序热力温度带'));
+  svg.appendChild(el('text', { x: 42, y: 1196, fill: '#8FA987', 'font-size': 10.2 }, '穿边三带：外绿 = 含水率 (72%→4.8%)  ·  中暖 = 氧化度 (6%→30%)  ·  内红 = 工序热力温度带'));
   svg.appendChild(el('text', { x: W - 42, y: 1210, 'text-anchor': 'end', fill: '#7E7467', 'font-size': 9.8 }, '资料依据：国家级非遗“潮州手拉朱泥壶制作技艺 / 凤凰单丛茶制作技艺” · 翁辉东《潮州茶经》(1957) · BOARD 02 V3 HIGH-DENSITY'));
 
   sec.appendChild(svg);
