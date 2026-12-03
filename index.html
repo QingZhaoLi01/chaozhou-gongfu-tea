@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>潮州工夫茶 · 凤凰山中至杯底山韵 — 3D 叙事与茶学信息图志</title>
+  <meta name="description" content="潮州工夫茶与凤凰单丛茶动态滚动式3D叙事网页：从凤凰山地理标志海拔剖面、聚叶落入潮州手拉坯朱泥壶、茶具四宝环绕同心圆数据可视化，至全链路交互桑基图、GC-MS 香气雷达罗盘、热力学保温曲线与二十一式环形仪式罗盘。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <!-- Subtle Museum Paper/Film Grain Layer -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Top Minimal Editorial Navigation -->
+  <header class="site-header" id="site-header">
+    <a href="#narrative-stage" class="brand-mark">
+      <span class="brand-zh">潮州工夫茶</span>
+      <span class="brand-en">Chaozhou Gongfu Tea · Monograph</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#narrative-stage" data-jump="0">凤凰山中</a>
+      <a href="#narrative-stage" data-jump="0.46">落茶入壶</a>
+      <a href="#narrative-stage" data-jump="0.78">四宝同心圆</a>
+      <a href="#archive-sankey">桑基与香气光谱</a>
+      <a href="#archive-terroir">海拔与风土</a>
+      <a href="#archive-craft">四宝与热力学</a>
+      <a href="#archive-ritual">二十一式</a>
+      <a href="#archive-history">千年史脉长卷</a>
+    </nav>
+  </header>
+
+  <!-- Minimal Vertical Chapter Progress Rail -->
+  <aside class="chapter-rail" id="chapter-rail" aria-label="叙事章节进度">
+    <button class="rail-dot is-active" data-jump="0.00" aria-label="第一幕：凤凰山中" title="第一幕 · 凤凰山中"></button>
+    <button class="rail-dot" data-jump="0.25" aria-label="第二幕：聚叶生光" title="第二幕 · 聚叶生光"></button>
+    <button class="rail-dot" data-jump="0.47" aria-label="第三幕：落茶入壶" title="第三幕 · 落茶入壶"></button>
+    <button class="rail-dot" data-jump="0.72" aria-label="第四幕：四宝环绕" title="第四幕 · 四宝环绕"></button>
+    <button class="rail-dot" data-jump="0.93" aria-label="第五幕：同心圆扩张" title="第五幕 · 同心圆扩张"></button>
+    <span class="rail-readout tabular-num" id="rail-readout">0%</span>
+  </aside>
+
+  <!-- ====================================================================== -->
+  <!-- PINNED 3D SCROLL NARRATIVE STAGE (Acts I -> IV -> Fullscreen Ring Exp) -->
+  <!-- ====================================================================== -->
+  <section class="narrative-stage" id="narrative-stage" aria-label="潮州工夫茶3D动态叙事舞台">
+    <div class="stage-viewport" id="stage-viewport">
+      <!-- Subtle Atmospheric Backlight Halo (z-index 0: behind 5 giant characters) -->
+      <div class="stage-backlight-aura" id="stage-backlight-aura" aria-hidden="true"></div>
+
+      <!-- Monumental 5-Character Background Title (z-index 1: clearly legible behind 3D leaf) -->
+      <div class="monumental-backdrop" id="monumental-backdrop" aria-hidden="true">
+        <span class="monumental-chars">潮州工夫茶</span>
+      </div>
+
+      <!-- WebGL 3D Canvas (z-index 2) -->
+      <canvas id="tea-webgl" aria-hidden="true"></canvas>
+
+      <!-- Synchronized SVG Concentric Data Visualization Rings (Act IV -> V) -->
+      <div class="concentric-overlay" id="concentric-overlay" aria-hidden="true">
+        <svg id="concentric-svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <!-- 3D-Projected Floating Labels for Orbiting Four Treasures (Act IV) -->
+      <div class="utensil-anchors" id="utensil-anchors" aria-hidden="true">
+        <div class="anchor-tag" id="anchor-zhuni">
+          <span class="anchor-name">孟臣罐 · 朱泥壶</span>
+          <span class="anchor-sub">1080–1140°C · 110cc</span>
+        </div>
+        <div class="anchor-tag" id="anchor-cups">
+          <span class="anchor-name">若琛瓯 · 白瓷三杯</span>
+          <span class="anchor-sub">白如玉薄如纸 · 品字阵</span>
+        </div>
+        <div class="anchor-tag" id="anchor-kettle">
+          <span class="anchor-name">玉书煨 · 细白泥砂铫</span>
+          <span class="anchor-sub">100°C 蟹眼初沸</span>
+        </div>
+        <div class="anchor-tag" id="anchor-stove">
+          <span class="anchor-name">潮汕烘炉 · 红泥炭炉</span>
+          <span class="anchor-sub">无烟橄榄核炭文火</span>
+        </div>
+      </div>
+
+      <!-- ACT I PERIMETER OVERLAY: 凤凰山中：地理标志与海拔剖面 (High-Density Museum Frame) -->
+      <div class="act-layer act-1 is-visible" id="act-1">
+        <!-- Top Left Editorial Identity + Biochemical Composition Micro-Strip -->
+        <div class="quadrant q-tl panel-glass-subtle">
+          <h1 class="hero-h1">潮州工夫茶</h1>
+          <p class="chapter-subtitle">凤凰山中：地理标志与海拔剖面</p>
+          <p class="editorial-body">
+            北纬 23°37'–23°50'，东经 116°36'–116°50'。粤东凤凰山脉终年云雾漫射，花岗岩风化微酸性乌沙壤孕育“一树一香、一株一味”的凤凰单丛古茶群落。
+          </p>
+          <div class="micro-ledger">
+            <div><span>水浸出物</span><strong class="tabular-num">35.6–49.4%</strong></div>
+            <div><span>茶多酚</span><strong class="tabular-num">22.6–39.1%</strong></div>
+            <div><span>游离氨基酸</span><strong class="tabular-num">1.15–2.96%</strong></div>
+          </div>
+        </div>
+
+        <!-- Top Right Structured Geographic Telemetry + Historical Anchor -->
+        <div class="quadrant q-tr panel-glass-subtle">
+          <dl class="metric-grid">
+            <div class="metric-item">
+              <dt>主峰凤鸟髻</dt>
+              <dd class="tabular-num">1497.8 <span>m</span></dd>
+            </div>
+            <div class="metric-item">
+              <dt>核心乌岽山</dt>
+              <dd class="tabular-num">1391 <span>m</span></dd>
+            </div>
+            <div class="metric-item">
+              <dt>年均降雨量</dt>
+              <dd class="tabular-num">1685–1900 <span>mm</span></dd>
+            </div>
+            <div class="metric-item">
+              <dt>土壤酸碱度</dt>
+              <dd class="tabular-num">4.5–6.0 <span>pH</span></dd>
+            </div>
+          </dl>
+          <div class="era-ticker">
+            <span>1278 宋种</span><i>→</i><span>1801 潮嘉风月记</span><i>→</i><span>1957 潮州茶经</span><i>→</i><span>2022 UNESCO</span>
+          </div>
+        </div>
+
+        <!-- Bottom Left Mini Elevation Profile + Soil Bar -->
+        <div class="quadrant q-bl panel-glass-subtle">
+          <p class="mini-chart-title">凤凰山海拔剖面 · 云雾带与古茶树坐标</p>
+          <div id="mini-elev-container"></div>
+          <div class="soil-mini-bar" aria-label="土壤构成比例">
+            <span style="width:56%;background:#D8A85B" title="花岗岩风化乌沙壤 56%"></span>
+            <span style="width:32%;background:#C84B31" title="微酸性红黄壤 32%"></span>
+            <span style="width:12%;background:#6E8A68" title="高山腐殖有机层 12%"></span>
+          </div>
+          <p class="mini-caption">
+            乌沙壤 56% · 红黄壤 32% · 腐殖层 12%｜乌岽天池（1325m）与 600 余年宋种母树（1150m）。
+          </p>
+        </div>
+
+        <!-- Bottom Right Action Button & Corner Citations -->
+        <div class="quadrant q-br">
+          <button type="button" class="stage-action-btn" data-jump="0.25">
+            <span>向下滚动 · 启幕工夫茶叙事</span>
+            <span class="scroll-line" aria-hidden="true"></span>
+          </button>
+          <p class="corner-citation">
+            资料依据：原国家质检总局 2010 年第 32 号地理标志保护公告 · DB44/T 820 · 2020 中欧地理标志协定首批清单
+          </p>
+        </div>
+      </div>
+
+      <!-- ACT II PERIMETER OVERLAY: 聚叶生光 + 六艺生化曲线 -->
+      <div class="act-layer act-2" id="act-2">
+        <div class="quadrant q-tl panel-glass-subtle">
+          <h2 class="act-title">聚叶生光</h2>
+          <p class="chapter-subtitle">凤凰单丛 · 传统制茶六艺与发酵动力学</p>
+          <p class="editorial-body">
+            午后采菁，经晒青萎凋、晾青走水，反复摇青做青 8–12 小时促成“绿叶红镶边”，再经 240–280°C 杀青、揉捻成条与多次文火炭焙，万叶凝香向心聚拢。
+          </p>
+        </div>
+        <div class="quadrant q-tr panel-glass-subtle">
+          <p class="mini-chart-title">六艺失水与氧化发酵演进曲线</p>
+          <div id="mini-craft-container"></div>
+        </div>
+        <div class="quadrant q-bl panel-glass-subtle">
+          <div class="micro-ledger compact-2">
+            <div><span>挥发核心 · 橙花叔醇</span><strong class="tabular-num">20–23%</strong></div>
+            <div><span>高扬花香 · 芳樟醇</span><strong class="tabular-num">10–15%+</strong></div>
+          </div>
+        </div>
+        <div class="quadrant q-br">
+          <div class="craft-steps-inline">
+            <span>晒青</span><i>·</i><span>晾青</span><i>·</i><span>做青摇青</span><i>·</i><span>杀青</span><i>·</i><span>揉捻</span><i>·</i><span>文火炭焙</span>
+          </div>
+          <p class="corner-citation">
+            资料依据：潮州市地方标准 DB4451/T 1 · GC-MS 凤凰单丛挥发性呈香组分研究
+          </p>
+        </div>
+      </div>
+
+      <!-- ACT III PERIMETER OVERLAY: 壶纳乌龙 + 朱泥热力学剖面 -->
+      <div class="act-layer act-3" id="act-3">
+        <div class="quadrant q-tl panel-glass-subtle">
+          <h2 class="act-title">壶纳乌龙</h2>
+          <p class="chapter-subtitle">潮州手拉坯朱泥壶 · 孟臣罐物理架构</p>
+          <p class="editorial-body">
+            随卷轴缓移，朱泥壶盖徐徐启开，聚拢的凤凰单丛干茶顺势落入微孔致密的壶腹之中。高含铁量红泥烧结于 1080–1140°C，极速聚香扬香。
+          </p>
+          <div class="pour-meter">
+            <div class="pour-meter-head">
+              <span id="act3-phase-text">朱泥壶升起 · 壶盖缓启</span>
+              <strong class="tabular-num" id="act3-gram-readout">0.0 g / 7.5 g</strong>
+            </div>
+            <div class="pour-bar-track"><div class="pour-bar-fill" id="act3-pour-bar"></div></div>
+          </div>
+        </div>
+        <div class="quadrant q-tr panel-glass-subtle">
+          <dl class="metric-grid compact">
+            <div class="metric-item">
+              <dt>烧成温度</dt>
+              <dd class="tabular-num">1080–1140 <span>°C</span></dd>
+            </div>
+            <div class="metric-item">
+              <dt>氧化铁含量</dt>
+              <dd class="tabular-num">8–12% <span>Fe₂O₃</span></dd>
+            </div>
+            <div class="metric-item">
+              <dt>烧成收缩率</dt>
+              <dd class="tabular-num">15–25% <span>小品为主</span></dd>
+            </div>
+            <div class="metric-item">
+              <dt>工夫茶水比</dt>
+              <dd class="tabular-num">1:12–1:15 <span>110cc</span></dd>
+            </div>
+          </dl>
+        </div>
+        <div class="quadrant q-bl panel-glass-subtle">
+          <p class="mini-chart-title">手拉坯朱泥壶热力学剖面示意</p>
+          <div id="mini-zhuni-container"></div>
+        </div>
+        <div class="quadrant q-br">
+          <p class="corner-citation">
+            资料依据：国家级非遗“潮州手拉朱泥壶制作技艺” · 翁辉东《潮州茶经》
+          </p>
+        </div>
+      </div>
+
+      <!-- ACT IV PERIMETER OVERLAY: 四宝环绕 · 同心圆逐级扩展 + 微型桑基图 + 候汤三沸 -->
+      <div class="act-layer act-4" id="act-4">
+        <div class="quadrant q-tl act4-left panel-glass-subtle">
+          <h2 class="act-title" id="act4-ring-title">四宝环绕 · 同心展卷</h2>
+          <p class="chapter-subtitle" id="act4-ring-sub">第一环扩展 · 凤凰单丛十大经典香型</p>
+          <p class="editorial-body" id="act4-ring-desc">
+            以凤凰单丛为中心，孟臣罐、若琛瓯、玉书煨、潮汕烘炉环侍四周。每滚动一次，同心圆向外扩展一层，展开香型、器物与二十一式的茶学图谱。
+          </p>
+        </div>
+
+        <div class="quadrant q-bl act4-mini-sankey-wrap panel-glass-subtle">
+          <p class="mini-chart-title">风味演化桑基简图 · 海拔 → 火功 → 山韵</p>
+          <div id="mini-sankey-container"></div>
+        </div>
+
+        <div class="quadrant q-tr act4-right panel-glass-subtle">
+          <div class="ring-stepper" id="ring-stepper">
+            <div class="ring-step" data-ring="1"><span class="ring-dot"></span><span class="ring-text">环一 · 十大香型谱系</span></div>
+            <div class="ring-step" data-ring="2"><span class="ring-dot"></span><span class="ring-text">环二 · 茶具四宝热力学</span></div>
+            <div class="ring-step" data-ring="3"><span class="ring-dot"></span><span class="ring-text">环三 · 工夫茶二十一式</span></div>
+            <div class="ring-step" data-ring="4"><span class="ring-dot"></span><span class="ring-text">环四 · 地理经纬全展</span></div>
+          </div>
+        </div>
+
+        <div class="quadrant q-br panel-glass-subtle act4-boil-wrap">
+          <p class="mini-chart-title">古法候汤三沸 · 蟹眼 → 鱼目 → 腾波</p>
+          <div id="mini-boil-container"></div>
+          <p class="continue-hint" id="act4-continue-hint">继续向下滚动 · 展开下方全幅信息图志 ↓</p>
+          <p class="corner-citation">
+            资料依据：国家级非遗名录 (2008) · UNESCO 人类非遗 (2022) · DB44/T 820
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- BELOW-THE-FOLD EDITORIAL DATA VISUALIZATION ARCHIVE (8 Diverse Formats) -->
+  <!-- ====================================================================== -->
+  <main class="archive-main" id="archive-main">
+
+    <!-- CHAPTER 1: FULL SANKEY + 10-FRAGRANCE RADAR COMPASS & GC-MS CHEMISTRY -->
+    <section class="archive-section" id="archive-sankey">
+      <div class="section-inner">
+        <div class="section-header-split">
+          <div>
+            <h2 class="section-heading">全链路风味桑基图与香型光谱</h2>
+            <p class="section-lead">从凤凰山三带海拔风土、传统六艺炭焙火功，至单丛核心香型与朱泥杯中汤感山韵的完整流向映射，辅以 GC-MS 呈香分子光谱与五维雷达罗盘。</p>
+          </div>
+          <div class="sankey-inspector" id="sankey-detail" aria-live="polite">
+            <span class="detail-lead">悬停或点选任意节点与流向带</span>
+            <span class="detail-desc">追踪凤凰单丛茶从海拔风土、传统六艺火功、香型品系直至朱泥壶杯中汤感的风味演化路径。</span>
+          </div>
+        </div>
+
+        <div class="viz-frame sankey-frame" id="full-sankey-container"></div>
+
+        <!-- Diverse Viz #2: Interactive 10-Fragrance 5-Axis Radar + GC-MS Molecule Spectrum + Biochem Strip -->
+        <div class="aroma-lab-grid">
+          <div class="aroma-selector-col">
+            <div class="panel-top-row">
+              <h3 class="sub-heading">十大经典香型 · 雷达罗盘与呈香分子谱</h3>
+              <span class="meta-tag">点击切换香型</span>
+            </div>
+            <div class="fragrance-pills" id="fragrance-pills" role="tablist" aria-label="凤凰单丛十大香型切换"></div>
+            <div class="aroma-profile-card" id="aroma-profile-card"></div>
+
+            <!-- Live Sommelier Dossier: Liquor Swatch, Fragrance Pyramid & Roast/Sweetness Axis -->
+            <div class="sommelier-panel" id="aroma-sommelier-panel"></div>
+
+            <!-- GC-MS Dominant Aromatic Compounds Spectrum -->
+            <div class="molecule-block">
+              <p class="mini-chart-title">GC-MS 核心挥发呈香物质相对占比（占挥发油总量）</p>
+              <div class="molecule-bars" id="molecule-bars"></div>
+            </div>
+          </div>
+
+          <div class="aroma-radar-col">
+            <div class="specimen-pair" aria-label="凤凰单丛鲜叶与干茶实物标本对照">
+              <figure class="specimen-item">
+                <img src="./assets/visual/leaf.png" alt="凤凰单丛鲜叶绿叶红镶边实物" loading="lazy" />
+                <figcaption><strong>茶青做青态</strong><span>绿叶红镶边 · 酶促氧化</span></figcaption>
+              </figure>
+              <figure class="specimen-item">
+                <img src="./assets/visual/leaf-rawed.png" alt="凤凰单丛乌龙紧结条索干茶实物" loading="lazy" />
+                <figcaption><strong>炭焙成茶态</strong><span>紧结微曲条索 · 乌褐油润</span></figcaption>
+              </figure>
+            </div>
+            <div id="aroma-radar-container"></div>
+            <!-- Non-volatile Biochemical Solids Strip -->
+            <div class="biochem-ledger" id="biochem-ledger"></div>
+          </div>
+        </div>
+
+        <!-- NEW VIZ #1 & #2: Aroma Quadrant Bubble Plot + Biochemical Donut Ring & Phenol/Amino Ratio -->
+        <div class="rich-dual-deck">
+          <div class="rich-chart-panel">
+            <div class="rcp-head">
+              <div>
+                <h3 class="sub-heading">十大香型 · 焙火与海拔风味象限气泡图</h3>
+                <p class="rcp-sub">横轴表征炭焙火功、纵轴表征适生海拔、气泡半径表征挂杯留香、色彩映射真实茶汤</p>
+              </div>
+              <span class="meta-tag">点击气泡联动香型</span>
+            </div>
+            <div class="rcp-readout" id="aroma-quadrant-readout"></div>
+            <div id="aroma-quadrant-container"></div>
+          </div>
+
+          <div class="rich-chart-panel">
+            <div class="rcp-head">
+              <div>
+                <h3 class="sub-heading">干茶生化内含环谱与酚氨比标尺</h3>
+                <p class="rcp-sub">悬停任意扇环洞察茶多酚、水溶性糖与芳香精油占比及其茶汤生理贡献</p>
+              </div>
+              <span class="meta-tag">DB44/T 820</span>
+            </div>
+            <div id="biochem-donut-container"></div>
+          </div>
+        </div>
+
+        <div class="section-corner-source">
+          资料依据：广东省地方标准 DB44/T 820 · 潮州市地方标准 DB4451/T 1 · GC-MS 凤凰单丛呈香物质与内含成分分析文献（《食品科学》/ CABI）
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: TOPOGRAPHIC ELEVATION, TEMPERATURE LAPSE & TERROIR MATRIX -->
+    <section class="archive-section archive-tone-alt" id="archive-terroir">
+      <div class="section-inner">
+        <div class="section-header-split">
+          <div>
+            <h2 class="section-heading">凤凰山脉海拔剖面与地理标志</h2>
+            <p class="section-lead">凤鸟髻（1497.8m）与乌岽山（1391m）构成粤东水汽屏障，海拔每升高 500 米气温递减约 3°C，千米云雾漫射光与微酸性花岗岩风化土造就“山韵”。</p>
+          </div>
+          <div class="gi-badges-plain">
+            <div class="gi-fact">
+              <strong>2010 年 4 月</strong>
+              <span>获批中国国家地理标志保护产品</span>
+            </div>
+            <div class="gi-fact">
+              <strong>2020 年</strong>
+              <span>入选首批中欧地理标志协定互认清单</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-frame" id="full-elev-container"></div>
+
+        <!-- Structured Comparative Terroir Data Table (replaces generic 3-box cards!) -->
+        <div class="terroir-table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>产区海拔带</th>
+                <th>海拔区间</th>
+                <th>年均云雾 / 气温</th>
+                <th>地质与土壤母质</th>
+                <th>风味与耐泡特征</th>
+                <th>代表名枞</th>
+              </tr>
+            </thead>
+            <tbody id="terroir-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- NEW VIZ #3 & #4: 12-Month Climate & Harvest Phenology Rose Wheel + Agro-Ecological Dumbbell Benchmarks -->
+        <div class="rich-dual-deck is-terroir-deck">
+          <div class="rich-chart-panel">
+            <div class="rcp-head">
+              <div>
+                <h3 class="sub-heading">凤凰山十二月气候与四季采茶物候星历</h3>
+                <p class="rcp-sub">极坐标玫瑰花瓣呈现月降水量与山间均温，标注春茶、暑茶、白露秋茶与小雪雪片四采</p>
+              </div>
+              <span class="meta-tag">悬停月份查看物候</span>
+            </div>
+            <div id="climate-rose-container"></div>
+            <div class="climate-readout" id="climate-rose-readout"></div>
+          </div>
+
+          <div class="rich-chart-panel">
+            <div class="rcp-head">
+              <div>
+                <h3 class="sub-heading">乌岽高山带 × 全国乌龙产区生态对比哑铃图</h3>
+                <p class="rcp-sub">量化对比土壤酸碱度、年降水、漫射云雾日数与春季昼夜温差四大山韵基石</p>
+              </div>
+              <span class="meta-tag">4 维风土对标</span>
+            </div>
+            <div id="terroir-dumbbell-container"></div>
+            <div class="terroir-summary-strip">
+              <div class="tss-item">
+                <small>北回归线黄金纬带</small>
+                <strong class="tabular-num">23°37'–23°50' N</strong>
+              </div>
+              <div class="tss-item">
+                <small>粤东水汽屏障高度</small>
+                <strong class="tabular-num">1497.8 m 凤鸟髻</strong>
+              </div>
+              <div class="tss-item">
+                <small>核心矿质土壤母质</small>
+                <strong>花岗岩风化乌沙壤</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-corner-source">
+          资料依据：原国家质量监督检验检疫总局 2010 年第 32 号公告 · 潮安区凤凰镇地理测绘与气候土壤监测文献
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: FOUR TREASURES BLUEPRINT, THERMAL RETENTION & 10-STEEP CURVE -->
+    <section class="archive-section" id="archive-craft">
+      <div class="section-inner">
+        <div class="section-header-split">
+          <div>
+            <h2 class="section-heading">茶具四宝建筑蓝图与冲泡热力学</h2>
+            <p class="section-lead">“中国茶道活化石”的物理精密：潮州手拉坯朱泥壶高热容聚香、90 秒保温优势较白瓷高 7.7°C，配合 100°C 沸水高冲与重投秒出之律动。</p>
+          </div>
+        </div>
+
+        <div class="craft-dual-grid">
+          <!-- Left: Interactive Vessel Blueprint + Specs + Thermal Retention Comparison -->
+          <div class="treasures-panel">
+            <div class="treasure-tabs" id="treasure-tabs" role="tablist" aria-label="茶具四宝切换"></div>
+            <div class="treasure-blueprint-row">
+              <div class="vessel-blueprint-box" id="vessel-blueprint-container"></div>
+              <div class="treasure-detail" id="treasure-detail" role="tabpanel"></div>
+            </div>
+            <div class="thermal-subblock">
+              <h3 class="mini-chart-title">注沸水后 90 秒壶内持温衰减对比（朱泥壶 vs 盖碗 vs 普通瓷器）</h3>
+              <div id="thermal-compare-container"></div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive 10-Steep Dual-Axis Extraction Curve + Six-Craft Table -->
+          <div class="steep-panel">
+            <h3 class="sub-heading">十泡出汤秒数与香甜演进曲线</h3>
+            <p class="sub-desc">以 110cc 潮州手拉坯朱泥壶投放 7–8g 干茶（茶水比 1:12–1:15）、100°C 沸水冲泡为例，前 3 泡秒出防涩，第 4 泡起逐泡递增 3–5 秒。</p>
+            <div class="steep-readout" id="steep-readout">
+              <strong>第 3 泡 · 5 秒 · 100°C</strong>
+              <span>花香 100 · 回甘 95 — 山韵峰值 · 喉韵深邃、生津迅猛</span>
+            </div>
+            <div id="steep-curve-container"></div>
+
+            <!-- Compact 6-Craft Parameter Strip -->
+            <div class="craft-matrix-mini" id="craft-matrix-mini"></div>
+          </div>
+        </div>
+
+        <!-- NEW VIZ #5: Full-Width 36-Hour Six-Craft Gantt + Dual Moisture/Oxidation Choreography Chart -->
+        <div class="rich-chart-panel craft-gantt-panel">
+          <div class="rcp-head">
+            <div>
+              <h3 class="sub-heading">凤凰单丛传统六艺 · 36 小时制茶甘特与含水率 / 氧化演化图谱</h3>
+              <p class="rcp-sub">同步对照晒青至炭焙六道工序的温控区间、鲜叶失水曲线（76% → 4.8%）与叶缘酶促氧化攀升（0% → 30% 绿叶红镶边）</p>
+            </div>
+            <span class="meta-tag">国家级非遗制茶工艺</span>
+          </div>
+          <div class="craft-gantt-readout" id="craft-gantt-readout"></div>
+          <div id="craft-gantt-container"></div>
+        </div>
+
+        <div class="section-corner-source">
+          资料依据：国家级非遗“潮州手拉朱泥壶制作技艺” · 潮州工夫茶艺冲泡实操参数规范
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: 21-STEP 2.5D CEREMONIAL THEATER (二十一式礼序剧场) -->
+    <section class="archive-section archive-tone-alt" id="archive-ritual">
+      <div class="section-inner">
+        <div class="section-header-split">
+          <div>
+            <h2 class="section-heading">潮州工夫茶 · 二十一式礼序剧场</h2>
+            <p class="section-lead">星盘核心嵌入黑漆描金 2.5D 仪轨微缩茶境，每式独配动态手法图谱与水温势位；悬停、点选或开启自动演绎，一览备器候汤至三嗅杯底的完整韵律。</p>
+          </div>
+          <blockquote class="archival-quote">
+            “工夫茶，烹治之法，本诸陆羽《茶经》，而器具更为精致。”
+            <cite>—— 清·俞蛟《潮嘉风月记》（约 1801 年 · 现存最早工夫茶文献）</cite>
+          </blockquote>
+        </div>
+
+        <!-- Diverse Viz #6: Interactive 2.5D Ceremonial Astrolabe + Kinetic Action Theater -->
+        <div class="ritual-mandala-layout">
+          <div class="mandala-frame">
+            <div id="ritual-mandala-container"></div>
+          </div>
+          <div class="ritual-ledger-wrap">
+            <div class="ritual-active-banner" id="ritual-active-banner"></div>
+            <div class="ritual-grid-2x2" id="ritual-grid"></div>
+          </div>
+        </div>
+
+        <div class="section-corner-source">
+          资料依据：国务院 2008 国家级非物质文化遗产名录（潮州工夫茶艺） · 翁辉东《潮州茶经·工夫茶》(1957)
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: PINNED HORIZONTAL INTERACTIVE HANDSCROLL CHRONOLOGY (1278–2022) -->
+    <section class="handscroll-section" id="archive-history" aria-label="潮州工夫茶文献与非遗演进长轴画卷">
+      <div class="handscroll-viewport" id="history-scroll-viewport">
+        <div class="hs-chrome-top">
+          <div>
+            <h2 class="hs-main-heading">潮州工夫茶文献与非遗演进长轴（1278 – 2022）</h2>
+            <p class="hs-main-sub">随鼠标滚动徐徐展开千年长卷 · 八座黑漆描金 2.5D 微缩茶境呈现潮州工夫茶七百年演进脉络</p>
+          </div>
+          <div class="hs-progress-status">
+            <span id="hs-active-era-label">卷一 · 1278 南宋末年</span>
+            <strong class="tabular-num" id="hs-progress-pct">0%</strong>
+          </div>
+        </div>
+
+        <!-- Sculpted Handscroll Frame with Left & Right Wooden-Brass Rollers -->
+        <div class="hs-scroll-frame" id="hs-scroll-frame">
+          <div class="hs-roller hs-roller-left" aria-hidden="true">
+            <span class="hs-roller-cap top"></span>
+            <span class="hs-roller-shaft"></span>
+            <span class="hs-roller-cap bottom"></span>
+          </div>
+
+          <div class="hs-paper-window" id="hs-paper-window">
+            <div class="hs-track" id="history-scroll-track"></div>
+          </div>
+
+          <div class="hs-roller hs-roller-right" id="hs-roller-right" aria-hidden="true">
+            <span class="hs-roller-cap top"></span>
+            <span class="hs-roller-shaft"></span>
+            <span class="hs-roller-cap bottom"></span>
+          </div>
+        </div>
+
+        <!-- Bottom Clickable Era Compass + Progress Thread -->
+        <div class="hs-chrome-bottom">
+          <div class="hs-progress-bar-wrap">
+            <div class="hs-progress-bar-fill" id="hs-progress-bar"></div>
+          </div>
+          <div class="hs-era-nav" id="history-era-nav" aria-label="历史节点快速跳转"></div>
+          <p class="hs-corner-cite">资料依据：清·俞蛟《潮嘉风月记》(1801) · 袁枚《随园食单》(1792) · 翁辉东《潮州茶经》(1957) · 2008 国家非遗 · 2022 UNESCO 人类非遗</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DESIGNED EDITORIAL FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-monument">潮州工夫茶</div>
+      <div class="footer-meta-row">
+        <div class="footer-col">
+          <p class="footer-tagline">一叶入朱泥，四宝映山韵。</p>
+          <p class="footer-en">Chaozhou Gongfu Tea · Phoenix Dancong Interactive Archive</p>
+        </div>
+        <div class="footer-citations" id="footer-citations"></div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

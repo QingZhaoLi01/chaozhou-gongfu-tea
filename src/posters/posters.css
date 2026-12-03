@@ -1,0 +1,74 @@
+:root {
+  --bg: #070504;
+  --ink: #F2ECE2;
+  --ink-2: #CFC5B6;
+  --ink-3: #8F8475;
+  --gold: #D8A85B;
+  --gold-hi: #F0C97A;
+  --zhuni: #C84B31;
+  --sage: #8FA987;
+  --serif: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  --sans: 'Noto Sans SC', -apple-system, 'Microsoft YaHei', sans-serif;
+  --latin: 'Cormorant Garamond', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: #040302;
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#poster-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.poster-board {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 48%, #15100B 0%, #070504 72%);
+}
+
+.poster-board.is-landscape {
+  width: 1754px;
+  height: 1240px;
+}
+
+.poster-board.is-portrait {
+  width: 1240px;
+  height: 1754px;
+}
+
+/* Full-bleed Fine-Art SVG Cosmos Layer */
+.cosmos-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cosmos-svg .f-serif { font-family: var(--serif); }
+.cosmos-svg .f-latin { font-family: var(--latin); }
+.cosmos-svg .f-sans  { font-family: var(--sans); }
+.cosmos-svg .t-num   { font-variant-numeric: tabular-nums; }
+
+/* Subtle Architectural Draft Grid Backdrop (evoking museum blueprint & CAA reference) */
+.poster-draft-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(216, 168, 91, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(216, 168, 91, 0.028) 1px, transparent 1px);
+  background-size: 44px 44px;
+}

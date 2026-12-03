@@ -1,0 +1,3090 @@
+/* ==========================================================================
+   潮州工夫茶 · CHAOZHOU GONGFU TEA — Museum-Grade 3D & Data-Viz Stylesheet
+   ========================================================================== */
+
+:root {
+  --ground: #070605;
+  --surface: #100D0A;
+  --surface-alt: #0B0907;
+  --surface-elevated: #17130F;
+  --ink: #F2ECE2;
+  --ink-secondary: #B2A798;
+  --ink-muted: #786D60;
+  --accent-gold: #D8A85B;
+  --accent-gold-bright: #F0C97A;
+  --accent-zhuni: #C84B31;
+  --accent-leaf: #7C9A76;
+  --hair-brass: rgba(216, 168, 91, 0.16);
+  --hair-soft: rgba(242, 236, 226, 0.08);
+
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-latin: 'Cormorant Garamond', Georgia, serif;
+
+  --margin-x: clamp(20px, 3vw, 48px);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--ground);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent-zhuni);
+  color: var(--ink);
+}
+
+.tabular-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Obsidian Film Grain Texture (Museum print feel) */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   Minimal Editorial Header
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 18px var(--margin-x);
+  pointer-events: none;
+  transition: background-color 0.45s var(--ease-editorial);
+}
+
+.site-header.is-solid {
+  background-color: rgba(7, 6, 5, 0.92);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.brand-zh {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.brand-en {
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  letter-spacing: 0.04em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  pointer-events: auto;
+}
+
+.site-nav a {
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  transition: color 0.25s ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--accent-gold-bright);
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   Vertical Chapter Progress Rail
+   -------------------------------------------------------------------------- */
+.chapter-rail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transition: opacity 0.4s ease;
+}
+
+.chapter-rail.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rail-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(242, 236, 226, 0.24);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.3s var(--ease-editorial), background-color 0.3s ease;
+}
+
+.rail-dot:hover {
+  background: var(--accent-gold);
+  transform: scale(1.4);
+}
+
+.rail-dot.is-active {
+  background: var(--accent-gold-bright);
+  transform: scale(1.65);
+}
+
+.rail-readout {
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   PINNED 3D NARRATIVE STAGE
+   -------------------------------------------------------------------------- */
+.narrative-stage {
+  position: relative;
+  width: 100%;
+  background: var(--ground);
+}
+
+.stage-viewport {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--ground);
+}
+
+.stage-backlight-aura {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(54vw, 600px);
+  height: min(54vw, 600px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(226, 152, 68, 0.32) 0%,
+    rgba(168, 86, 32, 0.14) 36%,
+    rgba(72, 30, 10, 0.04) 62%,
+    rgba(7, 6, 5, 0) 76%
+  );
+  will-change: transform, opacity;
+}
+
+.monumental-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Whisper-thin architectural horizon hairline fading softly into darkness */
+.monumental-backdrop::before {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(242, 236, 226, 0) 0%,
+    rgba(232, 218, 198, 0.08) 25%,
+    rgba(232, 200, 148, 0.16) 50%,
+    rgba(232, 218, 198, 0.08) 75%,
+    rgba(242, 236, 226, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.monumental-chars {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(4.8rem, 14.2vw, 14.4rem);
+  line-height: 1.05;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  white-space: nowrap;
+  user-select: none;
+  /* Ethereal top-to-bottom misty dissolve gradient ("若隐若现") */
+  background: linear-gradient(
+    180deg,
+    rgba(242, 236, 226, 0.24) 0%,
+    rgba(235, 226, 212, 0.16) 42%,
+    rgba(218, 206, 190, 0.06) 74%,
+    rgba(196, 184, 168, 0.0) 98%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  /* Soft horizontal edge vignette so outer strokes breathe gently into obsidian */
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.52) 0%,
+    rgba(0, 0, 0, 1) 24%,
+    rgba(0, 0, 0, 1) 76%,
+    rgba(0, 0, 0, 0.52) 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.52) 0%,
+    rgba(0, 0, 0, 1) 24%,
+    rgba(0, 0, 0, 1) 76%,
+    rgba(0, 0, 0, 0.52) 100%
+  );
+}
+
+#tea-webgl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+}
+
+.concentric-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+#concentric-svg {
+  width: min(92vh, 92vw);
+  height: min(92vh, 92vw);
+  overflow: visible;
+}
+
+.ring-label-serif {
+  font-family: var(--font-serif);
+  letter-spacing: 0.07em;
+}
+
+.utensil-anchors {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.anchor-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 11px;
+  background: rgba(11, 9, 7, 0.82);
+  border-left: 2px solid var(--accent-gold);
+  will-change: transform, opacity;
+}
+
+.anchor-name {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.anchor-sub {
+  font-size: 10px;
+  color: var(--accent-gold);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   ACT PERIMETER EDITORIAL LAYERS (High-Density Architectural Telemetry)
+   -------------------------------------------------------------------------- */
+.act-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.act-layer.is-visible {
+  opacity: 1;
+}
+
+.quadrant {
+  position: absolute;
+  max-width: 356px;
+}
+
+.panel-glass-subtle {
+  padding: 14px 18px;
+  background: rgba(10, 8, 6, 0.56);
+  border-left: 1.5px solid var(--hair-brass);
+}
+
+.q-tr.panel-glass-subtle,
+.q-br.panel-glass-subtle {
+  border-left: none;
+  border-right: 1.5px solid var(--hair-brass);
+}
+
+.q-tl { top: 74px; left: var(--margin-x); }
+.q-tr { top: 74px; right: calc(var(--margin-x) + 20px); text-align: right; }
+.q-bl { bottom: 26px; left: var(--margin-x); }
+.q-br {
+  bottom: 26px;
+  right: calc(var(--margin-x) + 20px);
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.hero-h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 2.9vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.act-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.35vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+
+.chapter-subtitle {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent-gold);
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.editorial-body {
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  font-weight: 300;
+}
+
+/* Dense Micro-Ledger inside Stage Quadrants */
+.micro-ledger {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hair-soft);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.micro-ledger.compact-2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 18px;
+}
+
+.micro-ledger span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.micro-ledger strong {
+  font-family: var(--font-latin);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-gold-bright);
+  white-space: nowrap;
+}
+
+/* Telemetry Metrics */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(118px, 1fr));
+  gap: 14px 24px;
+}
+
+.metric-item dt {
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+
+.metric-item dd {
+  font-family: var(--font-latin);
+  font-size: clamp(1.3rem, 1.8vw, 1.72rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.metric-item dd span {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  color: var(--accent-gold);
+  margin-left: 2px;
+}
+
+.era-ticker {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hair-soft);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+}
+
+.era-ticker i {
+  font-style: normal;
+  color: var(--accent-zhuni);
+}
+
+/* Mini Charts inside Stage */
+.mini-chart-title {
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+  margin-bottom: 7px;
+}
+
+.mini-elev-svg,
+.mini-craft-svg,
+.mini-blueprint-svg,
+.mini-sankey-svg,
+.mini-boil-svg {
+  display: block;
+  width: 100%;
+  max-width: 316px;
+  height: auto;
+}
+
+.soil-mini-bar {
+  margin-top: 8px;
+  height: 4px;
+  display: flex;
+  gap: 2px;
+  width: 100%;
+}
+
+.mini-caption {
+  margin-top: 7px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+/* Act III Pour Progress Meter */
+.pour-meter {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hair-soft);
+}
+
+.pour-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  color: var(--accent-gold-bright);
+}
+
+.pour-bar-track {
+  height: 4px;
+  background: rgba(242, 236, 226, 0.12);
+  overflow: hidden;
+}
+
+.pour-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-zhuni);
+  transition: width 0.1s linear;
+}
+
+/* Action Button & Corner Citation */
+.stage-action-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface-elevated);
+  color: var(--ink);
+  border: 1px solid var(--hair-brass);
+  padding: 11px 18px;
+  min-height: 44px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.stage-action-btn:hover,
+.stage-action-btn:focus-visible {
+  background: var(--accent-zhuni);
+  border-color: var(--accent-zhuni);
+  outline: none;
+}
+
+.scroll-line {
+  width: 36px;
+  height: 2px;
+  background: var(--accent-gold);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: translateX(-100%);
+  animation: scrollSlide 2.2s var(--ease-editorial) infinite;
+}
+
+@keyframes scrollSlide {
+  0% { transform: translateX(-100%); }
+  60% { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+.corner-citation {
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  max-width: 340px;
+  letter-spacing: 0.02em;
+}
+
+.craft-steps-inline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--accent-gold-bright);
+  letter-spacing: 0.08em;
+}
+
+.craft-steps-inline i { font-style: normal; color: var(--ink-muted); }
+
+/* Act IV Stepper & Boil Gauge */
+.act4-left { max-width: 330px; }
+.act4-mini-sankey-wrap { max-width: 294px; }
+.act4-boil-wrap { max-width: 300px; }
+
+.ring-stepper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.ring-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  opacity: 0.34;
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-editorial);
+}
+
+.ring-step.is-active { opacity: 1; transform: translateX(-4px); }
+.ring-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-gold); }
+.ring-step.is-active .ring-dot { background: var(--accent-zhuni); }
+.ring-text { font-family: var(--font-serif); font-size: 12px; color: var(--ink); letter-spacing: 0.07em; }
+
+.continue-hint {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: var(--accent-gold-bright);
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.continue-hint.is-shown { opacity: 1; }
+
+/* ==========================================================================
+   BELOW-THE-FOLD EDITORIAL DATA VISUALIZATION ARCHIVE
+   ========================================================================== */
+.archive-main {
+  position: relative;
+  z-index: 20;
+  background: var(--ground);
+}
+
+.archive-section {
+  position: relative;
+  padding: clamp(82px, 9vw, 132px) var(--margin-x);
+  background: var(--ground);
+  border-top: 1px solid var(--hair-soft);
+  scroll-margin-top: 68px;
+}
+
+.archive-tone-alt {
+  background: var(--surface);
+}
+
+.section-inner {
+  max-width: 1340px;
+  margin: 0 auto;
+}
+
+.section-header-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr);
+  gap: 28px 52px;
+  align-items: end;
+  margin-bottom: 44px;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 2.95vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.section-lead {
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  max-width: 640px;
+  font-weight: 300;
+}
+
+.sub-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.65vw, 1.52rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.sub-desc {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  margin-bottom: 18px;
+  font-weight: 300;
+}
+
+/* Interactive Sankey Inspector */
+.sankey-inspector {
+  background: var(--surface-elevated);
+  border-left: 2px solid var(--accent-gold);
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-lead {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--accent-gold-bright);
+  letter-spacing: 0.06em;
+}
+
+.detail-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.viz-frame {
+  background: var(--surface-alt);
+  border: 1px solid var(--hair-soft);
+  padding: clamp(18px, 2.6vw, 36px);
+  overflow-x: auto;
+}
+
+.archive-tone-alt .viz-frame {
+  background: var(--ground);
+}
+
+.full-sankey-svg,
+.full-elev-svg,
+.steep-svg,
+.thermal-svg,
+.radar-svg,
+.mandala-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Sankey Interactions */
+.sankey-col-title { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0.08em; }
+.sankey-col-sub { font-family: var(--font-latin); font-style: italic; }
+.sankey-node-title { font-family: var(--font-serif); letter-spacing: 0.04em; }
+.sankey-ribbon { opacity: 0.34; transition: opacity 0.28s ease; cursor: pointer; }
+.sankey-ribbon.is-active { opacity: 0.88; }
+.sankey-ribbon.is-dim { opacity: 0.07; }
+.sankey-node-group { cursor: pointer; transition: opacity 0.28s ease; }
+.sankey-node-group.is-dim { opacity: 0.28; }
+
+/* --------------------------------------------------------------------------
+   DIVERSE VIZ #2: 10-FRAGRANCE RADAR COMPASS + GC-MS MOLECULE SPECTRUM
+   -------------------------------------------------------------------------- */
+.aroma-lab-grid {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.aroma-selector-col,
+.aroma-radar-col {
+  background: var(--surface);
+  border: 1px solid var(--hair-soft);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.panel-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.meta-tag {
+  font-size: 11px;
+  color: var(--accent-gold);
+  letter-spacing: 0.08em;
+}
+
+.fragrance-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.frag-pill {
+  background: var(--ground);
+  border: 1px solid var(--hair-soft);
+  color: var(--ink-secondary);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.frag-pill:hover { color: var(--ink); border-color: var(--hair-brass); }
+.frag-pill.is-active {
+  background: var(--accent-zhuni);
+  border-color: var(--accent-zhuni);
+  color: var(--ink);
+}
+
+.aroma-profile-card {
+  background: var(--ground);
+  border-left: 2px solid var(--accent-gold);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+/* Rich Live Sommelier Dossier (fills middle space with high-value sensory info) */
+.sommelier-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.som-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.som-cell {
+  background: var(--ground);
+  border: 1px solid var(--hair-soft);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.som-k {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.som-v {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.liquor-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(224, 163, 46, 0.45);
+}
+
+.som-pyramid {
+  background: var(--ground);
+  border: 1px solid var(--hair-soft);
+  padding: 12px 14px;
+}
+
+.som-section-label {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  color: var(--accent-gold);
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.pyramid-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pt-tier {
+  border-left: 1px solid var(--hair-brass);
+  padding-left: 10px;
+}
+
+.pt-tier span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+
+.pt-tier p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.som-axes {
+  background: var(--ground);
+  border: 1px solid var(--hair-soft);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.axis-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 12px;
+}
+
+.axis-end {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.axis-end.right {
+  text-align: right;
+}
+
+.axis-track {
+  position: relative;
+  height: 2px;
+  background: rgba(242, 236, 226, 0.14);
+}
+
+.axis-dot {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-gold-bright);
+  transform: translate(-50%, -50%);
+  transition: left 0.45s var(--ease-editorial);
+}
+
+.axis-dot.is-warm {
+  background: var(--accent-zhuni);
+}
+
+.ap-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+
+.ap-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.ap-meta {
+  font-size: 12px;
+  color: var(--accent-gold);
+}
+
+.ap-note {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.molecule-block {
+  margin-top: auto;
+}
+
+.molecule-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin-top: 12px;
+}
+
+.mol-row-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.mol-name { color: var(--ink); }
+.mol-val { color: var(--accent-gold-bright); }
+
+.mol-track {
+  height: 6px;
+  background: rgba(242, 236, 226, 0.08);
+}
+
+.mol-fill {
+  height: 100%;
+  transition: width 0.45s var(--ease-editorial);
+}
+
+.specimen-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.specimen-item {
+  background: var(--ground);
+  border: 1px solid var(--hair-soft);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.specimen-item img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
+}
+
+.specimen-item figcaption strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.specimen-item figcaption span {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.aroma-radar-col #aroma-radar-container {
+  max-width: 420px;
+  margin: 0 auto 14px;
+  width: 100%;
+}
+
+.biochem-ledger {
+  border-top: 1px solid var(--hair-soft);
+  padding-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+
+.bc-item dt {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.bc-item dd {
+  font-family: var(--font-latin);
+  font-size: 17px;
+  color: var(--accent-gold-bright);
+  margin: 2px 0;
+}
+
+.bc-item p {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   DIVERSE VIZ #3: STRUCTURED COMPARATIVE TERROIR DATA TABLE
+   -------------------------------------------------------------------------- */
+.gi-badges-plain {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.gi-fact {
+  background: var(--surface-elevated);
+  border-left: 2px solid var(--accent-gold);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gi-fact strong {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--accent-gold-bright);
+}
+
+.gi-fact span { font-size: 12.5px; color: var(--ink-secondary); }
+
+.terroir-table-wrap {
+  margin-top: 28px;
+  overflow-x: auto;
+  background: var(--ground);
+  border: 1px solid var(--hair-soft);
+}
+
+.editorial-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13.5px;
+}
+
+.editorial-table th {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--accent-gold);
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--hair-brass);
+  white-space: nowrap;
+}
+
+.editorial-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--hair-soft);
+  color: var(--ink-secondary);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.editorial-table tr:last-child td { border-bottom: none; }
+.editorial-table td strong {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.editorial-table .range-cell {
+  font-family: var(--font-latin);
+  font-size: 17px;
+  color: var(--accent-gold-bright);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   DIVERSE VIZ #4 & #5: VESSEL BLUEPRINTS, THERMAL CURVE & 10-STEEP CHART
+   -------------------------------------------------------------------------- */
+.craft-dual-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.12fr);
+  gap: 28px;
+}
+
+.treasures-panel,
+.steep-panel {
+  background: var(--surface);
+  border: 1px solid var(--hair-soft);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.treasure-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.treasure-tab {
+  background: var(--ground);
+  border: 1px solid var(--hair-soft);
+  color: var(--ink-secondary);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  padding: 11px 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.treasure-tab:hover { color: var(--ink); border-color: var(--hair-brass); }
+.treasure-tab.is-active { background: var(--accent-zhuni); border-color: var(--accent-zhuni); color: var(--ink); }
+
+.treasure-blueprint-row {
+  display: grid;
+  grid-template-columns: 204px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.vessel-blueprint-box {
+  background: var(--ground);
+  border: 1px solid var(--hair-soft);
+  padding: 14px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vessel-photo-stage {
+  position: relative;
+  width: 176px;
+  height: 156px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vessel-photo-stage .vp-single {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.8));
+}
+
+.vessel-photo-stage.is-zhuni .vp-pot {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 164px;
+  height: auto;
+  z-index: 2;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.8));
+}
+
+.vessel-photo-stage.is-zhuni .vp-lid {
+  position: absolute;
+  bottom: 84px;
+  left: 47.4%;
+  transform: translateX(-50%) scaleY(0.68);
+  transform-origin: center bottom;
+  width: 95px;
+  height: auto;
+  z-index: 3;
+  clip-path: inset(0 0 24% 0);
+  transition: transform 0.45s var(--ease-editorial), clip-path 0.45s var(--ease-editorial);
+}
+
+.vessel-blueprint-box:hover .vessel-photo-stage.is-zhuni .vp-lid {
+  transform: translate(-26%, -22px) rotate(-14deg) scaleY(0.82);
+  clip-path: inset(0 0 0% 0);
+}
+
+.vessel-photo-caption {
+  margin-top: 8px;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.td-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.td-name { font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: var(--ink); }
+.td-en { font-family: var(--font-latin); font-style: italic; font-size: 14px; color: var(--accent-gold); }
+.td-role { font-family: var(--font-serif); font-size: 13px; color: var(--accent-gold-bright); letter-spacing: 0.06em; margin-bottom: 10px; }
+.td-summary { font-size: 13.5px; line-height: 1.65; color: var(--ink-secondary); margin-bottom: 16px; }
+
+.td-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.td-spec-item {
+  background: var(--ground);
+  padding: 10px 12px;
+}
+
+.td-spec-item dt { font-size: 10.5px; color: var(--ink-muted); margin-bottom: 2px; }
+.td-spec-item dd { font-family: var(--font-serif); font-size: 13px; color: var(--ink); }
+
+.thermal-subblock {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair-soft);
+}
+
+.steep-readout {
+  background: var(--ground);
+  border-left: 2px solid var(--accent-zhuni);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.steep-readout strong { font-family: var(--font-serif); font-size: 14.5px; color: var(--accent-gold-bright); }
+.steep-readout span { font-size: 12.5px; color: var(--ink-secondary); }
+
+.craft-matrix-mini {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair-soft);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cm-cell {
+  background: var(--ground);
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.cm-cell strong { display: block; font-family: var(--font-serif); font-size: 12.5px; color: var(--ink); margin-bottom: 3px; }
+.cm-cell span { display: block; font-size: 10.5px; color: var(--accent-gold); }
+.cm-cell small { display: block; font-size: 9.5px; color: var(--ink-muted); margin-top: 2px; }
+
+/* --------------------------------------------------------------------------
+   DIVERSE VIZ #6: 21-STEP 2.5D CEREMONIAL ASTROLABE THEATER
+   -------------------------------------------------------------------------- */
+.archival-quote {
+  background: var(--ground);
+  border-left: 2px solid var(--accent-gold);
+  padding: 18px 22px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.archival-quote cite {
+  display: block;
+  margin-top: 8px;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.ritual-mandala-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.12fr);
+  gap: 28px;
+  align-items: stretch;
+  margin-bottom: 36px;
+}
+
+.mandala-frame {
+  background: radial-gradient(ellipse at 50% 44%, #15100B 0%, #080605 74%);
+  border: 1px solid rgba(216, 168, 91, 0.18);
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.mandala-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 46%, rgba(216, 168, 91, 0.08) 0%, transparent 56%);
+}
+
+/* Layered 2.5D Circular Artwork Sanctuary + SVG Astrolabe */
+.ritual-astrolabe-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600 / 520;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ras-sanctuary {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 37.6%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #080605;
+  box-shadow:
+    0 0 42px rgba(0, 0, 0, 0.92),
+    0 0 34px color-mix(in srgb, var(--sanctuary-glow, #D8A85B) 28%, transparent);
+  transition: box-shadow 0.55s ease;
+  z-index: 1;
+}
+
+.ras-phase-art {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.65s var(--ease-editorial), transform 1.2s var(--ease-editorial);
+  filter: contrast(1.06) saturate(1.08);
+}
+
+.ras-phase-art.is-visible {
+  opacity: 1;
+  transform: scale(1);
+  animation: rasSanctuaryBreathe 9s ease-in-out infinite alternate;
+}
+
+@keyframes rasSanctuaryBreathe {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.06) translateY(-2%); }
+}
+
+.ras-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 46%, transparent 46%, rgba(8, 6, 5, 0.72) 86%, rgba(8, 6, 5, 0.96) 100%),
+    linear-gradient(180deg, transparent 52%, rgba(8, 6, 5, 0.88) 88%, rgba(8, 6, 5, 0.96) 100%);
+}
+
+.ras-crest {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 12px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ras-crest-phase {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--accent-gold);
+  margin-bottom: 2px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+}
+
+.ras-crest-title {
+  font-family: var(--font-serif);
+  font-size: clamp(14px, 1.35vw, 19px);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.98);
+}
+
+.ras-svg-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.ras-svg-layer .mandala-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ras-tick-ring {
+  animation: rasSlowSpin 90s linear infinite;
+}
+
+@keyframes rasSlowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ras-phase-arc {
+  transition: opacity 0.4s ease, stroke-width 0.4s ease;
+}
+
+.ras-step-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.ras-step-node text,
+.ras-step-node circle,
+.ras-step-node line {
+  transition: all 0.25s ease;
+}
+
+.ras-node-halo {
+  animation: rasHaloPulse 2s ease-in-out infinite;
+  transition: cx 0.3s ease, cy 0.3s ease, stroke 0.35s ease;
+}
+
+@keyframes rasHaloPulse {
+  0%, 100% { r: 9.5; opacity: 0.82; }
+  50% { r: 14.5; opacity: 0.2; }
+}
+
+/* Ceremonial Playback Bar */
+.ritual-playback-bar {
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(216, 168, 91, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rpb-btn {
+  background: rgba(18, 14, 11, 0.92);
+  border: 1px solid rgba(216, 168, 91, 0.22);
+  color: var(--ink-secondary);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 7px 11px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.rpb-btn:hover {
+  border-color: var(--accent-gold);
+  color: var(--ink);
+}
+
+.rpb-play {
+  background: rgba(200, 75, 49, 0.16);
+  border-color: rgba(200, 75, 49, 0.55);
+  color: var(--accent-gold-bright);
+  padding: 7px 14px;
+}
+
+.rpb-play:hover,
+.rpb-play.is-playing {
+  background: var(--accent-zhuni);
+  border-color: var(--accent-zhuni);
+  color: var(--ink);
+}
+
+.rpb-meter {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 120px;
+}
+
+.rpb-count {
+  font-family: var(--font-latin);
+  font-size: 13px;
+  color: var(--accent-gold-bright);
+  white-space: nowrap;
+}
+
+.rpb-track {
+  width: 72px;
+  height: 3px;
+  background: rgba(242, 236, 226, 0.12);
+  overflow: hidden;
+}
+
+.rpb-fill {
+  height: 100%;
+  width: 5%;
+  background: var(--accent-gold);
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+/* Right Stage: Kinetic Visual Hero + 4 Visual Phase Diorama Cards */
+.ritual-ledger-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ritual-active-banner {
+  background: linear-gradient(135deg, #130F0B 0%, #090705 100%);
+  border: 1px solid rgba(216, 168, 91, 0.24);
+  border-left: 3px solid var(--hero-accent, var(--accent-zhuni));
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.rkh-diagram {
+  background: #070504;
+  border: 1px solid rgba(216, 168, 91, 0.2);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.ritual-kinetic-svg {
+  width: 148px;
+  height: 112px;
+  display: block;
+}
+
+.rkh-diagram-tag {
+  margin-top: 4px;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+/* Kinetic SVG Motion Micro-Animations */
+.rk-flow { animation: rkDashFlow 1.6s linear infinite; }
+.rk-pulse { animation: rkPulse 2.2s ease-in-out infinite; }
+.rk-float { animation: rkFloat 2.4s ease-in-out infinite alternate; }
+.rk-steam { animation: rkSteamRise 2.4s ease-in-out infinite; }
+.rk-steam-delay { animation: rkSteamRise 2.4s ease-in-out 0.9s infinite; }
+.rk-flame { transform-origin: 74px 48px; animation: rkFlameFlicker 1.2s ease-in-out infinite alternate; }
+.rk-flame-delay { transform-origin: 65px 49px; animation: rkFlameFlicker 1.1s ease-in-out 0.4s infinite alternate; }
+.rk-rise { animation: rkBubbleRise 1.6s ease-in infinite; }
+.rk-rise-delay { animation: rkBubbleRise 1.9s ease-in 0.6s infinite; }
+.rk-fall { animation: rkLeafFall 1.8s ease-in-out infinite; }
+.rk-glide { animation: rkLidGlide 2.2s ease-in-out infinite alternate; }
+.rk-ripple { transform-origin: 74px 72px; animation: rkPulse 2.1s ease-in-out infinite; }
+.rk-ripple-delay { transform-origin: 74px 72px; animation: rkPulse 2.1s ease-in-out 0.8s infinite; }
+.rk-spin { transform-origin: 74px 58px; animation: rasSlowSpin 14s linear infinite; }
+.rk-tilt { transform-origin: 74px 62px; animation: rkCupTilt 2.4s ease-in-out infinite alternate; }
+
+@keyframes rkDashFlow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes rkPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+@keyframes rkFloat {
+  from { transform: translateY(2px); }
+  to { transform: translateY(-3px); }
+}
+@keyframes rkSteamRise {
+  0% { transform: translateY(5px); opacity: 0.15; }
+  50% { opacity: 0.95; }
+  100% { transform: translateY(-6px); opacity: 0.1; }
+}
+@keyframes rkFlameFlicker {
+  from { transform: scaleY(0.92) scaleX(0.96); opacity: 0.78; }
+  to { transform: scaleY(1.08) scaleX(1.04); opacity: 1; }
+}
+@keyframes rkBubbleRise {
+  0% { transform: translateY(5px); opacity: 0.2; }
+  70% { opacity: 1; }
+  100% { transform: translateY(-10px); opacity: 0; }
+}
+@keyframes rkLeafFall {
+  0% { transform: translateY(-5px); opacity: 0.3; }
+  60% { opacity: 1; }
+  100% { transform: translateY(9px); opacity: 0.15; }
+}
+@keyframes rkLidGlide {
+  from { transform: translateX(-8px) rotate(-5deg); }
+  to { transform: translateX(8px) rotate(5deg); }
+}
+@keyframes rkCupTilt {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(9deg); }
+}
+
+.rkh-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.rkh-phase-badge {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--hero-accent, var(--accent-gold-bright));
+  border: 1px solid color-mix(in srgb, var(--hero-accent, #D8A85B) 45%, transparent);
+  padding: 2px 8px;
+}
+
+.rkh-utensil {
+  font-size: 11.5px;
+  color: var(--accent-zhuni);
+}
+
+.rkh-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.rkh-note {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  margin-bottom: 12px;
+}
+
+.rkh-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rkh-metric {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(242, 236, 226, 0.07);
+  padding: 6px 9px;
+}
+
+.rkh-metric small {
+  display: block;
+  font-size: 9.5px;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.rkh-metric strong {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: var(--accent-gold-bright);
+  font-weight: 500;
+}
+
+/* 2x2 Visual Phase Diorama Modules */
+.ritual-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  flex: 1;
+}
+
+.ritual-phase-card {
+  background: #0B0907;
+  border: 1px solid rgba(242, 236, 226, 0.09);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.ritual-phase-card.is-phase-active {
+  border-color: color-mix(in srgb, var(--phase-accent, #D8A85B) 55%, transparent);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55), 0 0 18px color-mix(in srgb, var(--phase-accent, #D8A85B) 12%, transparent);
+}
+
+.rpc-visual-head {
+  position: relative;
+  height: 92px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px 14px;
+}
+
+.rpc-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 44%;
+  opacity: 0.78;
+  transform: scale(1.02);
+  transition: transform 0.65s var(--ease-editorial), opacity 0.45s ease;
+}
+
+.ritual-phase-card.is-phase-active .rpc-art,
+.ritual-phase-card:hover .rpc-art {
+  opacity: 0.96;
+  transform: scale(1.09);
+}
+
+.rpc-art-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 6, 5, 0.92) 0%, rgba(8, 6, 5, 0.56) 46%, rgba(8, 6, 5, 0.06) 100%),
+    linear-gradient(180deg, rgba(8, 6, 5, 0.08) 0%, rgba(11, 9, 7, 0.92) 100%);
+}
+
+.rpc-head-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+}
+
+.rpc-seal {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--phase-accent, var(--accent-gold-bright));
+  border: 1px solid color-mix(in srgb, var(--phase-accent, #D8A85B) 60%, transparent);
+  background: rgba(8, 6, 5, 0.78);
+}
+
+.rpc-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ritual-phase-title {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+}
+
+.rpc-range {
+  font-family: var(--font-latin);
+  font-size: 11.5px;
+  color: var(--phase-accent, var(--accent-gold));
+}
+
+.ritual-param {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+.rpc-progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(242, 236, 226, 0.08);
+  z-index: 3;
+}
+
+.rpc-progress-bar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--phase-accent, var(--accent-gold));
+  transition: width 0.35s ease;
+}
+
+/* Interactive Step Chips inside each Phase Card */
+.ritual-chip-list {
+  list-style: none;
+  padding: 12px 13px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ritual-chip-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  background: rgba(242, 236, 226, 0.03);
+  border: 1px solid rgba(242, 236, 226, 0.08);
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.ritual-chip-list li:hover {
+  border-color: rgba(216, 168, 91, 0.42);
+  color: var(--ink);
+  background: rgba(216, 168, 91, 0.07);
+}
+
+.ritual-chip-list li.is-highlighted {
+  background: color-mix(in srgb, var(--phase-accent, #D8A85B) 22%, #080605);
+  border-color: var(--phase-accent, var(--accent-gold-bright));
+  color: var(--ink);
+}
+
+.ritual-chip-list .rc-num {
+  font-family: var(--font-latin);
+  font-size: 11px;
+  color: var(--phase-accent, var(--accent-zhuni));
+}
+
+/* ==========================================================================
+   CHAPTER 5: PINNED HORIZONTAL INTERACTIVE HANDSCROLL & PSEUDO-3D DIORAMAS
+   ========================================================================== */
+.handscroll-section {
+  position: relative;
+  width: 100%;
+  background: #080605;
+  border-top: 1px solid var(--hair-soft);
+}
+
+.handscroll-viewport {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 74px var(--margin-x) 24px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 48%, #15100B 0%, #080605 74%);
+}
+
+.hs-chrome-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto 14px;
+}
+
+.hs-main-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 2.05rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.hs-main-sub {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  font-weight: 300;
+}
+
+.hs-progress-status {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.hs-progress-status span {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  color: var(--accent-gold);
+  letter-spacing: 0.08em;
+}
+
+.hs-progress-status strong {
+  font-family: var(--font-latin);
+  font-size: 24px;
+  color: var(--accent-gold-bright);
+  font-weight: 500;
+}
+
+/* Sculpted Handscroll Frame with Left & Right Dark-Rosewood Gilded Rollers */
+.hs-scroll-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  max-height: 590px;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+}
+
+.hs-roller {
+  position: relative;
+  width: 24px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 8;
+}
+
+.hs-roller-cap {
+  width: 22px;
+  height: 18px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #5C3D1A 0%, #D8A85B 42%, #F0C97A 58%, #4F3214 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hs-roller-shaft {
+  flex: 1;
+  width: 18px;
+  background: linear-gradient(90deg, #1A0E09 0%, #4A2316 34%, #6D3420 52%, #24120B 82%, #0D0705 100%);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.9);
+}
+
+/* Silk-Brocade Scroll Paper Window (Pure Seamless Obsidian Lacquer Canvas) */
+.hs-paper-window {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #080605;
+  border-top: 8px solid #16110D;
+  border-bottom: 8px solid #16110D;
+  box-shadow:
+    inset 0 1px 0 rgba(216, 168, 91, 0.34),
+    inset 0 -1px 0 rgba(216, 168, 91, 0.34),
+    inset 34px 0 42px rgba(0, 0, 0, 0.92),
+    inset -34px 0 42px rgba(0, 0, 0, 0.92);
+}
+
+.hs-track {
+  position: relative;
+  height: 100%;
+  width: max-content;
+  display: flex;
+  align-items: stretch;
+  will-change: transform;
+}
+
+.hs-panorama-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hs-panorama-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hs-panels-row {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 56px;
+  gap: 64px;
+}
+
+/* Opening Frontispiece & Closing Colophon */
+.hs-frontispiece,
+.hs-colophon {
+  width: 230px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 20px;
+}
+
+.hs-front-seal {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid #C84B31;
+  color: #D8583C;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.12em;
+  background: rgba(200, 75, 49, 0.08);
+}
+
+.hs-front-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  writing-mode: vertical-rl;
+  color: var(--ink);
+  padding: 6px 0;
+}
+
+.hs-front-sub,
+.hs-colophon-line {
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.hs-front-cue {
+  font-size: 11px;
+  color: var(--accent-gold);
+  letter-spacing: 0.12em;
+}
+
+/* Borderless Floating 2.5D Isometric Island Station (NO Clunky Card Borders!) */
+.hs-panel {
+  position: relative;
+  width: 480px;
+  height: calc(100% - 16px);
+  max-height: 540px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6px 10px;
+  background: transparent;
+  perspective: 1100px;
+}
+
+.hs-panel.is-wave-up {
+  transform: translateY(-10px);
+}
+
+.hs-panel.is-wave-down {
+  transform: translateY(10px);
+}
+
+/* Multi-Layer Borderless 2.5D Diorama Stage */
+.hs-diorama {
+  position: relative;
+  width: 100%;
+  height: 345px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: filter 0.45s ease;
+}
+
+.hs-panel:not(.is-focal) .hs-diorama {
+  filter: brightness(0.76) saturate(0.88);
+}
+
+.hs-panel.is-focal .hs-diorama {
+  filter: brightness(1.06) saturate(1.06);
+}
+
+.hs-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.hs-layer-far { z-index: 1; }
+.hs-layer-mid { z-index: 2; }
+.hs-layer-near { z-index: 3; }
+
+.hs-island-halo {
+  width: 310px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(216, 168, 91, 0.14) 0%, rgba(200, 75, 49, 0.05) 45%, rgba(8, 6, 5, 0) 74%);
+}
+
+.hs-orbit-accent {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Bespoke 2.5D Isometric Artwork — Seamlessly Melted Into Pure Obsidian Scroll! */
+.hs-artwork-25d {
+  width: 96%;
+  height: 96%;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, #000 62%, transparent 98%);
+  mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, #000 62%, transparent 98%);
+  user-select: none;
+}
+
+.hs-seal-stamp {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(209, 83, 54, 0.78);
+  color: #E06346;
+  font-family: var(--font-serif);
+  font-size: 10px;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(200, 75, 49, 0.1);
+}
+
+.hs-vertical-quote {
+  position: absolute;
+  top: 24px;
+  left: 22px;
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(242, 236, 226, 0.44);
+}
+
+/* Clean Unboxed Editorial Chronology Caption Below Each Floating 2.5D Island */
+.hs-panel-narrative {
+  margin-top: 4px;
+  padding: 0 22px;
+  text-align: left;
+  border-left: 1.5px solid rgba(216, 168, 91, 0.24);
+  transition: border-color 0.4s ease;
+}
+
+.hs-panel.is-focal .hs-panel-narrative {
+  border-left-color: var(--accent-zhuni);
+}
+
+.hs-meta-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.hs-year {
+  font-family: var(--font-latin);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent-gold-bright);
+}
+
+.hs-era-badge {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: #E06647;
+  letter-spacing: 0.08em;
+}
+
+.hs-chapter-seq {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.hs-panel-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.06em;
+  margin-bottom: 5px;
+}
+
+.hs-panel-desc {
+  font-size: 12.5px;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  font-weight: 300;
+}
+
+/* Bottom Era Compass Bar */
+.hs-chrome-bottom {
+  max-width: 1380px;
+  width: 100%;
+  margin: 14px auto 0;
+}
+
+.hs-progress-bar-wrap {
+  height: 2px;
+  background: rgba(242, 236, 226, 0.1);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.hs-progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-zhuni), var(--accent-gold-bright));
+}
+
+.hs-era-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.hs-nav-btn {
+  background: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  padding: 4px 6px;
+  transition: color 0.25s ease;
+}
+
+.hs-nav-btn:hover,
+.hs-nav-btn.is-active {
+  color: var(--accent-gold-bright);
+}
+
+.hs-nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(242, 236, 226, 0.25);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.hs-nav-btn.is-active .hs-nav-dot {
+  background: var(--accent-zhuni);
+  transform: scale(1.45);
+}
+
+.hs-nav-year {
+  font-family: var(--font-latin);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.hs-corner-cite {
+  margin-top: 6px;
+  text-align: right;
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+/* Corner Provenance Micro-Text per Section */
+.section-corner-source {
+  margin-top: 32px;
+  text-align: right;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  letter-spacing: 0.03em;
+}
+
+/* --------------------------------------------------------------------------
+   DESIGNED EDITORIAL FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: #050403;
+  padding: 76px var(--margin-x) 44px;
+  border-top: 1px solid var(--hair-soft);
+}
+
+.footer-inner { max-width: 1340px; margin: 0 auto; }
+
+.footer-monument {
+  font-family: var(--font-serif);
+  font-size: clamp(3.2rem, 11vw, 10.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.14em;
+  margin-bottom: 44px;
+  user-select: none;
+  background: linear-gradient(
+    180deg,
+    rgba(242, 236, 226, 0.22) 0%,
+    rgba(232, 224, 210, 0.12) 48%,
+    rgba(210, 198, 182, 0.02) 86%,
+    rgba(196, 184, 168, 0.0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer-meta-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 32px;
+  align-items: end;
+}
+
+.footer-tagline { font-family: var(--font-serif); font-size: 18px; color: var(--ink); letter-spacing: 0.1em; margin-bottom: 6px; }
+.footer-en { font-family: var(--font-latin); font-style: italic; font-size: 14px; color: var(--ink-muted); }
+.footer-citations { text-align: right; font-size: 10.5px; line-height: 1.65; color: var(--ink-muted); }
+
+/* --------------------------------------------------------------------------
+   SILK-MOTION CHOREOGRAPHY SYSTEM (Restrained 60fps Interactive Polish)
+   -------------------------------------------------------------------------- */
+
+/* 1. Top Hairline Reading Progress Bar + Header Scroll Shadow + Nav Underline Reveal */
+.scroll-progress-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-zhuni) 0%, var(--accent-gold) 65%, var(--accent-gold-bright) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(240, 201, 122, 0.45);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(8, 6, 5, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48), inset 0 -1px 0 rgba(216, 168, 91, 0.14);
+}
+
+.site-nav a {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold-bright), transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.34s var(--ease-editorial);
+}
+
+.site-nav a:hover::after,
+.site-nav a.is-nav-active::after {
+  transform: scaleX(1);
+}
+
+.site-nav a.is-nav-active {
+  color: var(--accent-gold-bright);
+}
+
+/* 2. 60fps Aerodynamic Spring-Damper Phoenix Dancong Tea Leaf Cursor */
+@media (hover: hover) and (pointer: fine) {
+  html.has-tea-cursor,
+  body.has-tea-cursor,
+  body.has-tea-cursor *,
+  body.has-tea-cursor *::before,
+  body.has-tea-cursor *::after {
+    cursor: none !important;
+  }
+}
+
+.tea-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 98;
+}
+
+/* Zero-lag surgical golden dew-point hotspot at exact pointer coordinates */
+.tea-cursor-dew {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--accent-gold-bright);
+  box-shadow: 0 0 10px rgba(240, 201, 122, 0.92), 0 0 2px #080605;
+  pointer-events: none;
+  z-index: 101;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.tea-cursor-dew.is-visible { opacity: 1; }
+
+.tea-cursor-dew.is-hovering {
+  background: #A5D095;
+  box-shadow: 0 0 14px rgba(165, 208, 149, 0.95), 0 0 0 4px rgba(165, 208, 149, 0.22);
+}
+
+.tea-cursor-dew.is-pressed {
+  background: var(--accent-zhuni);
+  box-shadow: 0 0 12px rgba(200, 75, 49, 0.95);
+}
+
+.tea-leaf-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.24s ease;
+}
+
+.tea-leaf-cursor.is-visible {
+  opacity: 1;
+}
+
+.tlc-body {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 43px;
+  transform-origin: 26px 4px;
+  transform: translate(-24px, -3px) rotate(-62deg);
+  will-change: transform;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 6px rgba(216, 168, 91, 0.22));
+  transition: filter 0.28s ease;
+}
+
+.tlc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.tea-leaf-cursor.is-hovering .tlc-body {
+  filter: brightness(1.22) saturate(1.16) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 11px rgba(240, 201, 122, 0.45));
+}
+
+/* 3. Spotlight Border Cards (Radial Antique-Gold Sheen on Obsidian Lacquer) */
+.spotlight-surface {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.4s var(--ease-editorial), transform 0.38s var(--ease-editorial);
+}
+
+.spotlight-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(240, 201, 122, 0.11) 0%,
+    rgba(200, 75, 49, 0.035) 36%,
+    transparent 68%
+  );
+  transition: opacity 0.35s ease;
+  z-index: 1;
+}
+
+.spotlight-surface.is-spotlit::after {
+  opacity: 1;
+}
+
+/* Subtle Hover Lift & Shadow on Interactive Cards & Specimens */
+.ritual-phase-card:hover,
+.specimen-item:hover,
+.gi-fact:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56);
+}
+
+.specimen-item img,
+.vessel-photo-stage .vp-single {
+  transition: transform 0.52s var(--ease-editorial), filter 0.45s ease;
+}
+
+.specimen-item:hover img,
+.vessel-blueprint-box:hover .vessel-photo-stage .vp-single {
+  transform: scale(1.06);
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.88));
+}
+
+.editorial-table tbody tr {
+  transition: background-color 0.28s ease;
+}
+
+.editorial-table tbody tr:hover {
+  background-color: rgba(216, 168, 91, 0.045);
+}
+
+.cm-cell,
+.bc-item,
+.td-spec-item,
+.rkh-metric {
+  transition: border-color 0.28s ease, background-color 0.28s ease, transform 0.28s var(--ease-editorial);
+}
+
+.cm-cell:hover,
+.td-spec-item:hover {
+  transform: translateY(-2px);
+  background: rgba(216, 168, 91, 0.05);
+}
+
+/* 4. Sliding Indicator Segmented Tabs (Gliding Zhuni Cinnabar Pill) */
+.has-sliding-indicator {
+  position: relative;
+}
+
+.has-sliding-indicator .sliding-pill-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0;
+  background: linear-gradient(135deg, #CF5235 0%, #AE3B23 100%);
+  box-shadow: 0 4px 16px rgba(200, 75, 49, 0.36), inset 0 1px 0 rgba(240, 201, 122, 0.28);
+  pointer-events: none;
+  will-change: transform, width, height;
+  transition:
+    transform 0.38s var(--ease-editorial),
+    width 0.38s var(--ease-editorial),
+    height 0.38s var(--ease-editorial),
+    opacity 0.22s ease;
+}
+
+.has-sliding-indicator > button {
+  position: relative;
+  z-index: 1;
+  background: rgba(10, 8, 6, 0.52);
+}
+
+.has-sliding-indicator > button.is-active {
+  background: transparent;
+  border-color: rgba(240, 201, 122, 0.42);
+  color: var(--ink);
+}
+
+/* 5. Coordinate-Aware Warm Gold Button Ripple */
+.has-ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.silk-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 201, 122, 0.42) 0%, rgba(200, 75, 49, 0.16) 55%, transparent 72%);
+  transform: scale(0);
+  opacity: 1;
+  pointer-events: none;
+  animation: silkRippleBurst 0.6s var(--ease-editorial) forwards;
+}
+
+@keyframes silkRippleBurst {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Smooth GC-MS Molecule Bar & Roast/Sweetness Axis Transitions */
+.mol-fill {
+  transition: width 0.55s var(--ease-editorial);
+}
+
+.axis-dot {
+  transition: left 0.5s var(--ease-editorial);
+}
+
+/* --------------------------------------------------------------------------
+   RICH DATA VISUALIZATION GALLERY (Quadrant, Donut, Climate Rose, Dumbbell, 36h Gantt)
+   -------------------------------------------------------------------------- */
+.rich-dual-deck {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.rich-dual-deck.is-terroir-deck {
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.14fr);
+}
+
+.rich-chart-panel {
+  background: var(--surface);
+  border: 1px solid var(--hair-soft);
+  padding: 26px 26px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.craft-gantt-panel {
+  margin-top: 28px;
+}
+
+.rcp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.rcp-head .meta-tag {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.terroir-summary-strip {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair-soft);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tss-item {
+  background: var(--ground);
+  padding: 10px 12px;
+  border-left: 1.5px solid rgba(216, 168, 91, 0.35);
+}
+
+.tss-item small {
+  display: block;
+  font-size: 10px;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+
+.tss-item strong {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--accent-gold-bright);
+  font-weight: 500;
+}
+
+.rcp-head .sub-heading {
+  margin-bottom: 4px;
+}
+
+.rcp-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.rcp-readout,
+.climate-readout,
+.craft-gantt-readout {
+  background: var(--ground);
+  border-left: 2px solid var(--accent-gold);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.climate-readout {
+  margin-top: auto;
+  margin-bottom: 0;
+  border-left-color: #8FA987;
+}
+
+.rcp-readout strong,
+.cr-head strong,
+.cg-ro-main strong {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--accent-gold-bright);
+  font-weight: 600;
+}
+
+.rcp-readout span,
+.climate-readout p,
+.craft-gantt-readout p {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.cr-head,
+.cg-ro-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cr-head span,
+.cg-ro-main span {
+  font-size: 11.5px;
+  color: var(--accent-gold);
+}
+
+.craft-gantt-readout em {
+  font-style: normal;
+  color: var(--ink);
+}
+
+.rich-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Interactive SVG Transitions */
+.quad-bubble { cursor: pointer; outline: none; }
+.quad-bubble .qb-dot,
+.quad-bubble .qb-halo,
+.quad-bubble .qb-label,
+.donut-slice,
+.rose-petal,
+.cg-bar,
+.cg-col-bg {
+  transition: all 0.25s var(--ease-editorial);
+}
+
+/* Biochemical Donut + Phenol-Amino Gauge */
+.biochem-donut-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.donut-role-banner {
+  background: var(--ground);
+  border-left: 2px solid var(--accent-zhuni);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.donut-role-banner strong {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  color: var(--accent-gold-bright);
+}
+
+.donut-role-banner span {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.phenol-ratio-block {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair-soft);
+}
+
+.prb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.prb-head strong {
+  color: var(--accent-gold-bright);
+  font-weight: 500;
+}
+
+.prb-bar {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(125, 158, 117, 0.5) 0%, rgba(240, 201, 122, 0.72) 60%, rgba(200, 75, 49, 0.72) 100%);
+  margin-bottom: 30px;
+}
+
+.prb-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.prb-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mk-col, var(--accent-gold));
+  border: 2px solid #090705;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.7);
+}
+
+.prb-marker.is-active .prb-dot {
+  width: 13px;
+  height: 13px;
+  box-shadow: 0 0 12px rgba(240, 201, 122, 0.85);
+}
+
+.prb-label {
+  position: absolute;
+  top: 14px;
+  white-space: nowrap;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.prb-marker.is-active .prb-label {
+  color: var(--accent-gold-bright);
+  font-weight: 500;
+}
+
+.prb-label em {
+  font-style: normal;
+  color: var(--ink-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE REFINEMENT
+   -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .section-header-split,
+  .aroma-lab-grid,
+  .rich-dual-deck,
+  .rich-dual-deck.is-terroir-deck,
+  .craft-dual-grid,
+  .ritual-mandala-layout,
+  .footer-meta-row {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .craft-matrix-mini { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-citations { text-align: left; }
+}
+
+@media (max-width: 768px) {
+  .site-nav { display: none; }
+  .chapter-rail { right: 16px; }
+  .quadrant { max-width: calc(100vw - 44px); }
+  .q-tl { top: 64px; }
+  .q-tr { display: none; }
+  .q-bl { bottom: 120px; }
+  .q-bl .mini-caption,
+  .micro-ledger { display: none; }
+  .q-br {
+    bottom: 18px;
+    left: var(--margin-x);
+    right: var(--margin-x);
+    align-items: flex-start;
+    text-align: left;
+    gap: 8px;
+  }
+  .act4-mini-sankey-wrap,
+  .act4-boil-wrap .mini-boil-svg,
+  .act4-boil-wrap .mini-chart-title { display: none; }
+  .monumental-chars { font-size: clamp(3rem, 17vw, 6rem); }
+  .treasure-blueprint-row,
+  .ritual-grid-2x2,
+  .ritual-active-banner,
+  .molecule-bars,
+  .biochem-ledger,
+  .som-meta-grid,
+  .pyramid-tiers,
+  .gi-badges-plain,
+  .td-specs {
+    grid-template-columns: 1fr;
+  }
+  .rkh-telemetry { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .treasure-tabs { grid-template-columns: repeat(2, 1fr); }
+  .hs-chrome-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .hs-roller { width: 14px; }
+  .hs-roller-cap { width: 14px; height: 12px; }
+  .hs-roller-shaft { width: 10px; }
+  .hs-panel { width: 310px; padding: 14px 16px 16px; }
+  .hs-frontispiece, .hs-colophon { width: 180px; }
+  .hs-era-nav { overflow-x: auto; padding-bottom: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tea-cursor-canvas,
+  .silk-ripple {
+    display: none;
+  }
+  .scroll-line::after,
+  .ras-tick-ring,
+  .ras-phase-art.is-visible,
+  .ras-node-halo,
+  .rk-flow,
+  .rk-pulse,
+  .rk-float,
+  .rk-steam,
+  .rk-steam-delay,
+  .rk-flame,
+  .rk-flame-delay,
+  .rk-rise,
+  .rk-rise-delay,
+  .rk-fall,
+  .rk-glide,
+  .rk-ripple,
+  .rk-ripple-delay,
+  .rk-spin,
+  .rk-tilt {
+    animation: none;
+  }
+}
